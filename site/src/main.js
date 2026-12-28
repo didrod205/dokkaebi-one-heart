@@ -104,7 +104,7 @@ function draw(dt,time){const s=G.sim;if(!s)return;
   // camera: always on the near side, lights on the far side. Critically damped, never rolls.
   const c=s.com(),me=v3(c[0],c[1],.14),act=G.active>=0&&G.mode!=='over'?lamps[G.active].pos:null,port=innerHeight/innerWidth,close=G.view==='heart'&&G.mode==='free';
   const lp=act?v3(act[0],act[1],.3):me.clone();const pull=lp.clone().sub(me);pull.multiplyScalar(close?.05:G.mode==='over'?0:.36);pull.clampLength(0,G.mode==='free'?1.3:.8);let tgt=me.clone().add(pull),sep=me.distanceTo(lp),D;
-  const sz=SIZE[s.body];if(G.mode==='title'){tgt.set(port>1?.02:-.42,port>1?.02:.21,1.05);D=port>1?2.3:1.62;}else if(G.mode==='over'){D=1.3;const q=port>1?.2:.2;tgt.x+=q*Math.sin(G.az||0);tgt.z+=q*Math.cos(G.az||0);}else if(close)D=.80+sep*.05;else D=5.0*sz-(pull.x*Math.sin(G.az||0)+pull.z*Math.cos(G.az||0))+sep*.10+(G.mode==='free'?Math.max(0,lp.z-me.z)*.45:0);
+  const sz=SIZE[s.body];if(G.mode==='title'){tgt.set(port>1?-.13:-.42,port>1?.02:.21,1.05);D=port>1?2.3:1.62;}else if(G.mode==='over'){D=1.3;const q=port>1?.2:.2;tgt.x+=q*Math.sin(G.az||0);tgt.z+=q*Math.cos(G.az||0);}else if(close)D=.80+sep*.05;else D=5.0*sz-(pull.x*Math.sin(G.az||0)+pull.z*Math.cos(G.az||0))+sep*.10+(G.mode==='free'?Math.max(0,lp.z-me.z)*.45:0);
   if(G.mode==='free'&&!close)tgt.y-=.04;if(close)tgt.y-=.06;if(G.mode==='night'||G.mode==='enter'||G.mode==='dying')tgt.y+=-.03+.04*sep;
   D*=G.mode==='title'?1:clamp(.62+.42*port,1,1.5);const kk=first?1:1-Math.exp(-dt*(G.anim?1.6:drag?.k==='body'?4:2.6));look.lerp(tgt,kk);camD+=(D-camD)*kk;const first2=first;first=false;
   const el=G.mode==='title'?.10:G.mode==='over'?.72:close?.40:.2;G.el=first2?el:G.el+(el-G.el)*kk;
