@@ -1,0 +1,55 @@
+{
+ "site": "https://didrod205.github.io/dokkaebi-one-heart/",
+ "realtime_60s_each": {
+  "broom": {
+   "lamps": 14,
+   "fps": 55.4
+  },
+  "pestle": {
+   "lamps": 1,
+   "fps": 60.0
+  },
+  "sieve": {
+   "lamps": 17,
+   "fps": 60.0
+  },
+  "basket": {
+   "lamps": 14,
+   "fps": 60.0
+  },
+  "cauldron": {
+   "lamps": 10,
+   "fps": 60.0
+  },
+  "jar": {
+   "lamps": 11,
+   "fps": "not read, 3317 frames in the first 55 s or so",
+   "note": "count read shortly before the 60 s mark"
+  }
+ },
+ "fast_20runs_three_lights": {
+  "broom": "20/20",
+  "pestle": "10/20",
+  "sieve": "20/20",
+  "basket": "20/20",
+  "cauldron": "20/20",
+  "jar": "20/20"
+ },
+ "fast_mean_lamps": {
+  "broom": 14.3,
+  "pestle": 2.85,
+  "sieve": 14.9,
+  "basket": 13.3,
+  "cauldron": 9.5,
+  "jar": 11.15
+ },
+ "fast_conditions": "normal upright start (broom lying), fixed friction 0.8, nominal mass, lights 1.5 to 3 m apart",
+ "basket_flip_by_mouse": "6/6 first try",
+ "load": {
+  "ready_ms": 1967,
+  "first_transfer_bytes": 3211568,
+  "all_transfer_bytes": 5964826,
+  "decoded_bytes": 11902281
+ },
+ "display": "1440x900, devicePixelRatio 1"
+}

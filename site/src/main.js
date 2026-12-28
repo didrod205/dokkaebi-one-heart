@@ -89,7 +89,7 @@ function simulate(dt){const s=G.sim;if(!s)return;const night=G.mode==='night'||G
   if(s.body==='basket'&&s.alive){G.face=s.R()[8]<-.5&&sp<.12?G.face+dt:0;if(G.face>1.6&&!(G.face>1.6+dt*1.5&&G.face%6>dt))hint('It cannot get up on its own. Turn it over.',5);}
 }
 function draw(dt,time){const s=G.sim;if(!s)return;
-  G.dawnTo=G.mode==='night'?.42*Math.pow(clamp((G.t-14)/(NIGHT-14),0,1),1.5):G.mode==='dying'?.42+.58*clamp((G.t-NIGHT)/9,0,1):G.mode==='over'?1:0;G.dawn+=(G.dawnTo-G.dawn)*Math.min(1,dt*(G.dawnTo<G.dawn?2.2:3));au.night=G.dawn<.4;document.body.classList.toggle('day',G.dawn>.72);
+  G.dawnTo=G.mode==='night'?.42*Math.pow(clamp((G.t-14)/(NIGHT-14),0,1),1.5):G.mode==='dying'?.42+.58*clamp((G.t-NIGHT)/9,0,1):G.mode==='over'?1:0;G.dawn+=(G.dawnTo-G.dawn)*Math.min(1,dt*(G.dawnTo<G.dawn?2.2:3));au.night=G.dawn<.4;document.body.classList.toggle('day',G.mode==='over'&&G.el>.5);
   $('#night i').style.transform=`scaleX(${clamp(G.t/NIGHT,0,1)})`;
   if(G.anim){const a=G.anim;a.t+=dt;const u=Math.min(1,a.t/a.dur);a.f(u);if(u>=1){G.anim=null;a.end();}}
   bodyG.position.set(s.q[0],s.q[1],s.q[2]);bodyG.quaternion.set(s.q[4],s.q[5],s.q[6],s.q[3]);
