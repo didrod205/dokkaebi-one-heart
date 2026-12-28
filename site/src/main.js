@@ -1,7 +1,7 @@
 import './style.css';
 import * as T from 'three';
 import {initPhysics,loadBody,bodyData,heartInfo,Sim,NAMES,runTest} from './physics.js';
-import {makeStage,loadVisual,hulls,v3,LAMPS,LAMP_Z} from './scene.js';
+import {makeStage,loadVisual,objectLight,hulls,v3,LAMPS,LAMP_Z} from './scene.js';
 import {buildHeart} from './heart3d.js';
 import {makeAudio} from './audio.js';
 import {about} from './about.js';
@@ -15,10 +15,10 @@ const HEAP={broom:[-3.4,3.5,.5],pestle:[-2.6,3.75,.2],sieve:[-1.75,3.7,1],basket
 const G={mode:'title',sim:null,body:'broom',view:'skin',active:0,lead:[0,1.2],lampAt:null,t:0,dawn:0,grip:1,heartPos:[0,0,0],heartQ:new T.Quaternion(),anim:null,spinShow:0,last:0,left:3,idle:0,face:0};
 // ---------- helpers
 let ht=0;const hint=(s,sec=4)=>{const h=$('#hint');h.textContent=s;h.classList.toggle('on',!!s);clearTimeout(ht);if(s&&sec)ht=setTimeout(()=>h.classList.remove('on'),sec*1000);};
-const setView=v=>{G.view=v;document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));for(const n in vis){const on=n===G.body;vis[n].visible=on&&v!=='hull';for(const m of vis[n].userData.mats){const x=on&&v==='heart';m.transparent=x;m.opacity=x?.2:1;m.depthWrite=!x;m.needsUpdate=true;}}for(const n in hull)hull[n].visible=n===G.body&&v==='hull';};
-async function ensure(n){await loadBody(n);if(vis[n])return;const p=bodyData(n).policy,g=await loadVisual(n,p.scale);vis[n]=g;g.visible=false;bodyG.add(g);
+const setView=v=>{G.view=v;document.querySelectorAll('#view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));for(const n in vis){const on=n===G.body;vis[n].visible=on&&v!=='hull';for(const m of vis[n].userData.mats){const x=on&&v==='heart';m.transparent=x;m.opacity=x?.14:1;m.depthWrite=!x;m.needsUpdate=true;}}for(const n in hull)hull[n].visible=n===G.body&&v==='hull';};
+async function ensure(n){await loadBody(n);if(vis[n])return;const p=bodyData(n).policy,g=await loadVisual(n,p.scale);for(const m of g.userData.mats)objectLight(m,n,st.OL);vis[n]=g;g.visible=false;bodyG.add(g);
   const h=g.clone(true),q=HEAP[n];h.traverse(o=>{if(o.isMesh)o.material=o.material.clone();});h.visible=true;const box=new T.Box3().setFromObject(h);h.position.set(q[0],q[1],-box.min.y+0);const hb=new T.Group();hb.rotation.z=q[2];hb.position.set(q[0],q[1],0);h.position.set(0,0,0);hb.add(h);root.add(hb);hb.updateMatrixWorld(true);const b2=new T.Box3().setFromObject(h);h.position.z=-b2.min.y-.004;heap[n]=hb;hb.visible=n!==G.body;
-  hull[n]=hulls(bodyData(n).files,p.scale);hull[n].visible=false;bodyG.add(hull[n]);thumb(n);}
+  hull[n]=hulls(bodyData(n).files,p.scale);hull[n].children.forEach(m=>objectLight(m.material,'hull',st.OL));hull[n].visible=false;bodyG.add(hull[n]);thumb(n);}
 // ---------- thumbnails, rendered from the same meshes
 const thumbs={};function thumb(n){const s=new T.Scene(),c=new T.PerspectiveCamera(24,1.35,.1,10),g=vis[n].clone(true);g.visible=true;const w=new T.Group();w.rotation.x=-Math.PI/2;w.add(g);s.add(w);s.add(new T.HemisphereLight(0xdfe6ff,0x5a4636,1.6));const d=new T.DirectionalLight(0xffd2a0,3.2);d.position.set(-2,3,3);s.add(d);const b=new T.Box3().setFromObject(w),ctr=b.getCenter(new T.Vector3()),r=b.getSize(new T.Vector3()).length();c.position.copy(ctr).add(new T.Vector3(.5,.62,1).normalize().multiplyScalar(r*2.25));c.lookAt(ctr);
   const W=216,H=160,rt=new T.WebGLRenderTarget(W,H,{samples:4,colorSpace:T.SRGBColorSpace}),bg=S.background;R.setRenderTarget(rt);const a=R.getClearAlpha();R.setClearAlpha(0);R.clear();R.render(s,c);const px=new Uint8Array(W*H*4);R.readRenderTargetPixels(rt,0,0,W,H,px);R.setRenderTarget(null);R.setClearAlpha(a);rt.dispose();
@@ -32,10 +32,12 @@ function readout(){const el=$('#read'),s=G.sim;if(!s||!results)return;const w=!$
   else{const f=results.fresh[s.body];el.innerHTML=`${LABEL[s.body]}: three lights in 60 s, <b>${Math.round(f.success3*100)} of ${f.n}</b> test runs.`;}}
 // close-up of the same heart, same angles, same attitude, drawn in a corner
 const IS=new T.Scene(),IC=new T.PerspectiveCamera(20,1,.05,3),IH=buildHeart(),IG=new T.Group(),IR=new T.Group();IR.rotation.x=-Math.PI/2;IS.background=new T.Color(0x14161c);IS.environment=st.env;IS.environmentIntensity=1.5;IR.add(IG);IG.add(IH.root);IS.add(IR);{const a=new T.DirectionalLight(0xffc890,3.4),b=new T.DirectionalLight(0xa9bdf0,2.2);a.position.set(2,2,2);b.position.set(-2,1,1);IS.add(a,b);IC.position.set(0,.10,.30);IC.lookAt(0,0,0);}
+function heartFull(){IH.set(G.sim.q[7],G.sim.q[8],G.wa);IG.quaternion.copy(heartG.quaternion);IC.aspect=innerWidth/innerHeight;IC.updateProjectionMatrix();R.render(IS,IC);IC.aspect=1;IC.updateProjectionMatrix();}
 function inset(){const q=G.sim.q,p=small||innerWidth<720,n=p?Math.min(150,innerWidth*.38):Math.min(300,innerHeight*.34),x=p?innerWidth-n-12:20,y=p?innerHeight-n-64:16;IG.quaternion.copy(heartG.quaternion);IH.set(q[7],q[8],G.wa);R.setScissorTest(true);R.setScissor(x,y,n,n);R.setViewport(x,y,n,n);R.render(IS,IC);R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);}
 // ---------- flow
+const SIZE={broom:.275,pestle:.16,sieve:.215,basket:.24,cauldron:.145,jar:.215},SIDE={broom:1,pestle:1,basket:1}; // metres that must fill a quarter of the screen
 const START={x:0,y:-1.15};
-function newSim(n,x=START.x,y=START.y,yaw=null){lamps.forEach(l=>l.cool=0);const g=G.sim;G.body=n;for(const k in heap)heap[k].visible=k!==n;const s=new Sim(n);s.place(x,y,yaw??(n==='broom'?1.75:n==='pestle'?1.35:n==='basket'?.6:.4),n==='broom');if(g)g.free();G.sim=s;setView(G.view);marks();return s;}
+function newSim(n,x=START.x,y=START.y,yaw=null){lamps.forEach(l=>l.cool=0);const g=G.sim;G.body=n;for(const k in heap)heap[k].visible=k!==n;const s=new Sim(n);s.place(x,y,yaw??(n==='broom'?2.31:n==='pestle'?1.35:n==='basket'?.6:.4));if(g)g.free();G.sim=s;setView(G.view);marks();return s;}
 const heartHome=()=>{const s=G.sim;return s.local2world(s.P.heart_pos);};
 function insert(from,dur,then){const a=[...from];G.anim={t:0,dur,f(u){const to=heartHome(),e=u*u*(3-2*u),h=.38*Math.sin(Math.PI*Math.min(1,u*1.02));G.heartPos=[0,1,2].map(i=>a[i]+(to[i]-a[i])*e+(i===2?h:0));G.spinShow=Math.min(1,u*1.6);},end(){au.seat();G.sim.wake();st.puff(G.sim.q[0],G.sim.q[1],0,10,.5);then&&then();}};}
 function begin(mode){G.mode=mode;G.t=0;G.grip=1;G.left=3;G.idle=0;$('#end').hidden=true;$('#panel').hidden=mode==='night';$('#night').hidden=mode!=='night';document.body.classList.add('play');document.body.classList.toggle('free',mode==='free');
@@ -44,7 +46,7 @@ function startNight(n=G.body){G.dawnTo=0;G.left=3;st.clearTrail();setView('skin'
   const from=G.sim&&G.sim.alive?heartHome():G.heartPos;newSim(n);G.active=0;insert(from,1.35,()=>{G.mode='night';hint('Grab it. Keep it away from the lights until dawn.',5);});}
 function moveHeart(n){if(G.anim||!vis[n])return;const from=heartHome();const c=G.sim.com();G.dawnTo=0;if(G.mode!=='free')begin('free');G.sim.die();G.mode='free';newSim(n,clamp(c[0]+(c[0]>0?-.7:.7),-1.4,1.4),clamp(c[1]-.2,-1.3,.9));readout();
   insert(from,1.0,()=>{hint({broom:'It tumbles after the light. Drag the lantern.',pestle:'It rolls, and turns badly. 50 of 100 test runs failed.',sieve:'It stands on its rim and rolls like a coin.',basket:'It waddles. If it lands face down, it is stuck.',cauldron:'It lies down and rolls on its legs.',jar:'It rolls, and bumps where it is broken.'}[n],4.5);if(small&&G.view==='heart')hint('');});}
-function endNight(){G.mode='over';const n=G.body;$('#night').hidden=true;hint('');setTimeout(()=>{if(G.mode!=='over')return;$('.big').innerHTML=`You wrestled all night.<br>It was ${WHAT[n]}.`;$('.small').textContent=G.touched?(G.left?`${G.left} of 3 lights still burning.`:'It took every light.'):`You only watched. ${G.left?G.left+' of 3 lights still burning.':'It took every light.'}`;$('#end').hidden=false;},900);}
+function endNight(){G.mode='over';G.azT=undefined;const n=G.body;$('#night').hidden=true;hint('');setTimeout(()=>{if(G.mode!=='over')return;$('.big').innerHTML=`You wrestled all night.<br>It was ${WHAT[n]}.`;$('.small').textContent=G.touched?(G.left?`${G.left} of 3 lights still burning.`:'It took every light.'):`You only watched. ${G.left?G.left+' of 3 lights still burning.':'It took every light.'}`;$('#end').hidden=false;},900);}
 const nextLamp=()=>{const c=G.sim.com();let b=-1,bd=1e9;lamps.forEach((l,i)=>{if(l.want){const d=Math.hypot(l.pos[0]-c[0],l.pos[1]-c[1]);if(d<bd){bd=d;b=i;}}});return b;};
 function touch(){const l=lamps[G.active];au.out();st.puff(l.pos[0],l.pos[1],LAMP_Z+.05,14,.16,1.3,.35);
   if(G.mode==='night'){l.want=0;G.left--;G.active=nextLamp();if(G.left)hint(G.left===2?'One light gone. Pull it back.':'Last light.',2.6);else{hint('Dark. Then a rooster.',3);G.t=Math.max(G.t,NIGHT);}}
@@ -98,25 +100,32 @@ function draw(dt,time){const s=G.sim;if(!s)return;
   // the wheel turns too fast for a screen, so it is drawn at 1/120 of its real speed; both tilt angles are drawn as simulated
   const w=inside?s.v[8]:heartInfo().wheel_rad_s*G.spinShow;G.wa=(G.wa||0)+w*dt/120;heart.set(inside?s.q[7]:G.mode==='title'?.5:time*2.2*G.spinShow+.5,inside?s.q[8]:G.mode==='title'?.55:time*1.3*G.spinShow+.55,G.wa);
   if(G.view==='heart'&&inside&&$('#gw').hidden&&(fr%6===0))$('#read').innerHTML=`Wheel <b>${Math.round(s.rpm).toLocaleString('en-US')} rpm</b>, drawn 120 times slower. Tilt motors <b>${s.v[6].toFixed(1)}</b> and <b>${s.v[7].toFixed(1)}</b> rad/s.`;
-  if(G.mode==='free'){const l=lamps[0],a=new T.Vector3(l.pos[0],LAMP_Z+.185,-l.pos[1]),b=cam.position.clone().add(new T.Vector3(1.25,-.62,-.7)),d=b.clone().sub(a),L=d.length();st.stick.position.copy(a).addScaledVector(d,.5);st.stick.scale.set(1,L,1);st.stick.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d.normalize());}
+  if(G.mode==='free'){const l=lamps[0],a=new T.Vector3(l.pos[0],LAMP_Z+.185,-l.pos[1]),b=cam.position.clone().add(new T.Vector3(.75,1.05,-.5)),d=b.clone().sub(a),L=d.length();st.stick.position.copy(a).addScaledVector(d,.5);st.stick.scale.set(1,L,1);st.stick.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d.normalize());}
   // camera: always on the near side, lights on the far side. Critically damped, never rolls.
   const c=s.com(),me=v3(c[0],c[1],.14),act=G.active>=0&&G.mode!=='over'?lamps[G.active].pos:null,port=innerHeight/innerWidth,close=G.view==='heart'&&G.mode==='free';
   const lp=act?v3(act[0],act[1],.3):me.clone();const pull=lp.clone().sub(me);pull.multiplyScalar(close?.05:G.mode==='over'?0:.36);pull.clampLength(0,G.mode==='free'?1.3:.8);let tgt=me.clone().add(pull),sep=me.distanceTo(lp),D;
-  if(G.mode==='title'){tgt.set(port>1?.07:-.42,port>1?.1:.33,.9);D=port>1?3.1:2.0;}else if(G.mode==='over'){D=2.1;tgt.z+=.36;}else if(close)D=.95+sep*.05;else D=1.6+sep*(G.mode==='free'?.62:.5)+(G.mode==='free'?Math.max(0,lp.z-me.z)*.75:0);
-  if(G.mode==='free'&&!close)tgt.y-=.04;if(close)tgt.y-=.06;if(G.mode==='night'||G.mode==='enter'||G.mode==='dying')tgt.y+=.07+.05*sep;
-  D*=G.mode==='title'?1:clamp(.62+.42*port,1,1.5);const kk=first?1:1-Math.exp(-dt*(G.anim?1.6:2.1));look.lerp(tgt,kk);camD+=(D-camD)*kk;const first2=first;first=false;
-  const el=G.mode==='title'?.10:G.mode==='over'?.72:close?.40:.2;cam.position.set(look.x*.86,look.y+camD*Math.sin(G.el=first2?el:G.el+(el-G.el)*kk),look.z+camD*Math.cos(G.el));cam.lookAt(look);
+  const sz=SIZE[s.body];if(G.mode==='title'){tgt.set(port>1?.02:-.42,port>1?.02:.21,1.05);D=port>1?2.3:1.62;}else if(G.mode==='over'){D=1.3;const q=port>1?.2:.2;tgt.x+=q*Math.sin(G.az||0);tgt.z+=q*Math.cos(G.az||0);}else if(close)D=.80+sep*.05;else D=5.0*sz-(pull.x*Math.sin(G.az||0)+pull.z*Math.cos(G.az||0))+sep*.10+(G.mode==='free'?Math.max(0,lp.z-me.z)*.45:0);
+  if(G.mode==='free'&&!close)tgt.y-=.04;if(close)tgt.y-=.06;if(G.mode==='night'||G.mode==='enter'||G.mode==='dying')tgt.y+=-.03+.04*sep;
+  D*=G.mode==='title'?1:clamp(.62+.42*port,1,1.5);const kk=first?1:1-Math.exp(-dt*(G.anim?1.6:drag?.k==='body'?4:2.6));look.lerp(tgt,kk);camD+=(D-camD)*kk;const first2=first;first=false;
+  const el=G.mode==='title'?.10:G.mode==='over'?.72:close?.40:.2;G.el=first2?el:G.el+(el-G.el)*kk;
+  // morning: walk round until the handle and the rope show from the side
+  if(G.mode==='over'&&s.body==='broom'){const R=s.R(),a=Math.atan2(R[2],-R[5]);if(G.azT===undefined&&Math.hypot(R[2],R[5])>.4){const w=x=>Math.atan2(Math.sin(x),Math.cos(x)),o=[w(a+1.2),w(a-1.2)];G.azT=clamp(Math.abs(o[0])<Math.abs(o[1])?o[0]:o[1],-2,2);}}else if(G.mode!=='over'){
+    // play: long bodies go handle first, so stand to the side of the way they travel instead of behind it
+    if(!drag){if(act&&port<1&&!close&&SIDE[s.body]&&G.mode!=='title'){const w=x=>Math.atan2(Math.sin(x),Math.cos(x)),l=Math.atan2(lp.x-me.x,lp.z-me.z),m=G.mode==='free'?.95:.5,o=[clamp(w(l+1.85),-m,m),clamp(w(l-1.85),-m,m)],z=(G.az||0)+(me.x>0?.15:-.15);if(sep>.7)G.azT=Math.abs(o[0]-z)<Math.abs(o[1]-z)?o[0]:o[1];}else G.azT=0;}else G.azT=G.az;}
+  G.az=(G.az||0)+((G.azT||0)-(G.az||0))*(1-Math.exp(-dt*(G.mode==='over'?1.1:.8)));const flat=camD*Math.cos(G.el),ax=look.x*-.14*Math.cos(G.az);
+  cam.position.set(look.x+ax+flat*Math.sin(G.az),look.y+camD*Math.sin(G.el),look.z+flat*Math.cos(G.az));cam.lookAt(look);dbg.cam&&dbg.cam(cam,look,dt);
   const ph=$('#panel').hidden?0:($('#panel').offsetHeight+16)*.5;G.off=(G.off||0)+(ph-(G.off||0))*Math.min(1,dt*4);if(G.off>.5)cam.setViewOffset(innerWidth,innerHeight,0,G.off,innerWidth,innerHeight);else if(cam.view){cam.clearViewOffset();}
-  st.dustStep(dt);st.lights(dt,time,G.mode==='over'?-1:G.active,G.dawn,me);st.flush();R.render(S,cam);if(G.view==='heart'&&G.mode==='free'&&inside)inset();
+  st.dustStep(dt);st.lights(dt,time,G.mode==='over'?-1:G.active,G.dawn,me);st.flush();R.render(S,cam);if(G.view==='heart'&&G.mode==='free'&&inside&&!dbg.insetOff)inset();if(dbg.heartFull)heartFull();
   const g=$('#grip'),show=G.mode==='night'&&(drag?.k==='body'||G.grip<.98);g.toggleAttribute('hidden',!show);if(show){g.style.left=pt.x+'px';g.style.top=pt.y+'px';$('#ga').setAttribute('stroke-dasharray',`${G.grip*100} 100`);}
 }
-function frame(t){requestAnimationFrame(frame);if($('#about').open){G.last=0;return;}const dt=G.last?Math.min(.05,(t-G.last)/1000):.016;
+function frame(t){requestAnimationFrame(frame);if(dbg.manual)return;if($('#about').open){G.last=0;return;}const dt=G.last?Math.min(.05,(t-G.last)/1000):.016;
   if(G.last){const raw=t-G.last;ft+=(raw-ft)*.04;fr++;if(fr>150&&ft>21&&pr>1&&!document.hidden){pr=Math.max(1,pr-.25);fr=0;ft=16;resize();}}G.last=t;simulate(dt);draw(dt,t/1000);}
+const dbg={manual:false,cam:null,insetOff:false}; // hooks for recording and tests
 let resting=null;const rest=()=>resting??=(async()=>{for(const n of NAMES)if(!vis[n])await ensure(n).catch(e=>console.warn('retry later',n,e.message));marks();})();
 // ---------- boot
 (async()=>{const go=$('#go');let a=0;try{
   const [,,r]=await Promise.all([initPhysics(p=>{a=p;$('#pc').textContent=Math.round(p*92);}),loadBody('broom'),fetch(import.meta.env.BASE_URL+'data/results.json').then(r=>r.json())]);results=r;await ensure('broom');
-  newSim('broom');const h=heartInfo().spec.diameter/2;G.heartPos=[-.24,-1.52,h];heartG.quaternion.setFromEuler(new T.Euler(.25,.1,.6));st.stamp(-.24,-1.52,.03,.01);
+  newSim('broom');const h=heartInfo().spec.diameter/2;G.heartPos=[-.30,-1.42,h];heartG.quaternion.setFromEuler(new T.Euler(.25,.1,.6));st.stamp(-.30,-1.42,.03,.01);
   requestAnimationFrame(frame);go.disabled=false;go.textContent='Put the heart in';setTimeout(rest,1500);
 }catch(e){console.error(e);go.textContent='Could not start. Reload to try again.';go.disabled=false;go.onclick=()=>location.reload();}})();
-window.dokkaebi={G,st,runTest,Sim,rest,fps:()=>1000/ft,pr:()=>pr,step(dt,time){simulate(dt);draw(dt,time);},startNight,moveHeart,setView,setGait,loadBody,vis,hull};
+window.dokkaebi={T,setRay,pt,drag:()=>drag,IC,IS,dbg,simulate,begin,newSim,insert,audio:au,NAMES,G,st,runTest,Sim,rest,fps:()=>1000/ft,pr:()=>pr,step(dt,time){simulate(dt);draw(dt,time);},startNight,moveHeart,setView,setGait,loadBody,vis,hull};
