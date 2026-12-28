@@ -1,7 +1,7 @@
 @font-face{font-family:P;src:url(./p500.woff2);font-weight:500}@font-face{font-family:P;src:url(./p700.woff2);font-weight:700}
 :root{--l:#ffb066;--t:#f1ebe2;--d:#a9a7a6;--b:rgba(12,14,20,.72)}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;background:#0a0e18;color:var(--t);font:500 15px/1.45 P,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab}#c.held{cursor:grabbing}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}#c.can{cursor:grab}#c.held{cursor:grabbing}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:40px;border-radius:6px}button:focus-visible{outline:2px solid var(--l);outline-offset:2px}
 .pri{background:var(--l);color:#1c1108;font-weight:700;padding:0 18px}.pri:disabled{background:#4b4239;color:#d9cfc3;cursor:default}.sec{background:rgba(255,255,255,.1);padding:0 14px}.sec[aria-pressed=true]{background:var(--t);color:#14151a}
 header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:12px max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));pointer-events:none;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.5)}header>*{pointer-events:auto}.nm{font-weight:700;opacity:0;transition:opacity .6s}.play .nm{opacity:1}nav{display:flex;gap:18px}nav button{padding:0;opacity:.85}nav button:hover{opacity:1}
@@ -24,3 +24,6 @@ article{max-width:860px;margin:0 auto;padding:64px 20px 90px}article h2{font-siz
 @media(max-height:560px){#title .tale{display:none}.row img{height:32px}}
 .day header{color:#23170d;text-shadow:none}#end{color:#23170d;text-shadow:none;top:auto;bottom:max(28px,7vh)}#end .sec{background:#23170d;color:#f6efe4}.day #hint{color:#23170d;text-shadow:none}
 .lab{font-size:12px;color:#c9c5bf;margin:8px 2px 0}
+#pick{display:block;margin-top:6px;padding:0;text-decoration:underline;text-underline-offset:4px;text-shadow:inherit}#title .tale{margin-top:12px}
+#way{position:fixed;left:-22px;top:-22px;width:44px;height:44px;border:5px solid var(--t);border-radius:50%;pointer-events:none;z-index:5}
+#end .big,#end .small{text-shadow:0 0 14px rgba(196,168,140,.75)}#end .small{font-weight:700}

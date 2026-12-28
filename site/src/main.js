@@ -27,7 +27,7 @@ for(const id of['bodies','gaits'])for(const n of NAMES){const b=document.createE
 const marks=()=>{for(const b of document.querySelectorAll('#bodies button'))b.setAttribute('aria-pressed',b.dataset.n===G.body);for(const b of document.querySelectorAll('#gaits button'))b.setAttribute('aria-pressed',G.sim&&b.dataset.n===G.sim.gait);};
 function setGait(n){if(!G.sim)return;G.sim.setGait(n);marks();readout();}
 function readout(){const el=$('#read'),s=G.sim;if(!s||!results)return;const w=!$('#gw').hidden;if(w){const i=results.names.indexOf(s.gait),j=results.names.indexOf(s.body),p=Math.round(results.transfer[i][j]*results.transferN),o=s.gait===s.body;
-    el.innerHTML=o?`Its own walk. Tested: <b>${p} of ${results.transferN}</b> runs reached three lights in 60 s. Pick another walk below.`:`${LABEL[s.gait]} walk in the ${LABEL[s.body].toLowerCase()}: <b>${p} of ${results.transferN}</b> runs reached three lights. The heart also sits in a different place in each body, so this is not shape alone.`;}
+    el.innerHTML=o?`Its own walk. In a separate test, <b>${p} of ${results.transferN}</b> runs reached three lights in 60 s. Pick another walk below.`:`${LABEL[s.gait]} walk in the ${LABEL[s.body].toLowerCase()}: <b>${p} of ${results.transferN}</b> runs reached three lights. The heart also sits in a different place in each body, so this is not shape alone.`;}
   else if(G.view==='heart')el.innerHTML='';else if(G.view==='hull')el.innerHTML=`${Object.keys(bodyData(s.body).files).length} convex pieces cut from the AI mesh. This is the shape the walk was learned on.`;
   else{const f=results.fresh[s.body];el.innerHTML=`${LABEL[s.body]}: three lights in 60 s, <b>${Math.round(f.success3*100)} of ${f.n}</b> test runs.`;}}
 // close-up of the same heart, same angles, same attitude, drawn in a corner
@@ -41,31 +41,37 @@ function newSim(n,x=START.x,y=START.y,yaw=null){lamps.forEach(l=>l.cool=0);const
 const heartHome=()=>{const s=G.sim;return s.local2world(s.P.heart_pos);};
 function insert(from,dur,then){const a=[...from];G.anim={t:0,dur,f(u){const to=heartHome(),e=u*u*(3-2*u),h=.38*Math.sin(Math.PI*Math.min(1,u*1.02));G.heartPos=[0,1,2].map(i=>a[i]+(to[i]-a[i])*e+(i===2?h:0));G.spinShow=Math.min(1,u*1.6);},end(){au.seat();G.sim.wake();st.puff(G.sim.q[0],G.sim.q[1],0,10,.5);then&&then();}};}
 function begin(mode){G.mode=mode;G.t=0;G.grip=1;G.left=3;G.idle=0;$('#end').hidden=true;$('#panel').hidden=mode==='night';$('#night').hidden=mode!=='night';document.body.classList.add('play');document.body.classList.toggle('free',mode==='free');
-  lamps.forEach((l,i)=>{l.cool=0;l.pos=[...l.home];l.want=mode==='night'||i===0?1:0;l.pole.visible=mode==='night';l.piv.visible=mode==='night'||i===0;});st.stick.visible=mode==='free';if(mode==='free'){G.lead=[...lamps[0].pos];G.active=0;}}
-function startNight(n=G.body){G.dawnTo=0;G.left=3;st.clearTrail();setView('skin');$('#gw').hidden=true;$('#wrong').setAttribute('aria-pressed',false);begin('night');G.mode='enter';
+  lamps.forEach((l,i)=>{l.cool=l.burn=0;l.pos=[...l.home];l.want=mode==='night'||i===0?1:0;l.pole.visible=mode==='night';l.piv.visible=mode==='night'||i===0;});st.stick.visible=mode==='free';if(mode==='free'){G.lead=[...lamps[0].pos];G.active=0;}}
+function startNight(n=G.body){G.toldOff=false;G.told=false;G.dawnTo=0;G.left=3;st.clearTrail();setView('skin');$('#gw').hidden=true;$('#wrong').setAttribute('aria-pressed',false);begin('night');G.mode='enter';
   const from=G.sim&&G.sim.alive?heartHome():G.heartPos;newSim(n);G.active=0;insert(from,1.35,()=>{G.mode='night';hint('Grab it. Keep it away from the lights until dawn.',5);});}
 function moveHeart(n){if(G.anim||!vis[n])return;const from=heartHome();const c=G.sim.com();G.dawnTo=0;if(G.mode!=='free')begin('free');G.sim.die();G.mode='free';newSim(n,clamp(c[0]+(c[0]>0?-.7:.7),-1.4,1.4),clamp(c[1]-.2,-1.3,.9));readout();
   insert(from,1.0,()=>{hint({broom:'It tumbles after the light. Drag the lantern.',pestle:'It rolls, and turns badly. 50 of 100 test runs failed.',sieve:'It stands on its rim and rolls like a coin.',basket:'It waddles. If it lands face down, it is stuck.',cauldron:'It lies down and rolls on its legs.',jar:'It rolls, and bumps where it is broken.'}[n],4.5);if(small&&G.view==='heart')hint('');});}
-function endNight(){G.mode='over';G.azT=undefined;const n=G.body;$('#night').hidden=true;hint('');setTimeout(()=>{if(G.mode!=='over')return;$('.big').innerHTML=`You wrestled all night.<br>It was ${WHAT[n]}.`;$('.small').textContent=G.touched?(G.left?`${G.left} of 3 lights still burning.`:'It took every light.'):`You only watched. ${G.left?G.left+' of 3 lights still burning.':'It took every light.'}`;$('#end').hidden=false;},900);}
+function endNight(){G.mode='over';G.overT=0;G.azT=undefined;if(G.touched)G.learned=true;const n=G.body;$('#night').hidden=true;hint('');setTimeout(()=>{if(G.mode!=='over')return;$('.big').innerHTML=`You ${G.touched?'wrestled':'watched'} all night.<br>It was ${WHAT[n]}.`;$('.small').textContent=G.left?`${G.left} of 3 lights still burning.`:'It took every light.';$('#end').hidden=false;},900);}
 const nextLamp=()=>{const c=G.sim.com();let b=-1,bd=1e9;lamps.forEach((l,i)=>{if(l.want){const d=Math.hypot(l.pos[0]-c[0],l.pos[1]-c[1]);if(d<bd){bd=d;b=i;}}});return b;};
 function touch(){const l=lamps[G.active];au.out();st.puff(l.pos[0],l.pos[1],LAMP_Z+.05,14,.16,1.3,.35);
   if(G.mode==='night'){l.want=0;G.left--;G.active=nextLamp();if(G.left)hint(G.left===2?'One light gone. Pull it back.':'Last light.',2.6);else{hint('Dark. Then a rooster.',3);G.t=Math.max(G.t,NIGHT);}}
   else if(G.mode==='free'){l.lit=.1;if(G.idle>4){const c=G.sim.com();let p;do{const a=Math.random()*6.28,r=Math.sqrt(Math.random())*1.7;p=[r*Math.cos(a),r*Math.sin(a)*.8+.1];}while(Math.hypot(p[0]-c[0],p[1]-c[1])<1.3);G.lead=p;}}}
-const NIGHT=48;
+const NIGHT=48,BURN=.8,LEARN=25; // a light dies after .8 s with the object under it; on a first night the first light holds for 25 s
+const burnStep=(dt,c)=>lamps.forEach((l,i)=>{const near=i===G.active&&l.want&&!(drag&&drag.k==='body')&&Math.hypot(l.pos[0]-c[0],l.pos[1]-c[1])<heartInfo().reach_m*1.35;l.burn=clamp(l.burn+(near?dt/BURN:-dt/2.5),0,!G.learned&&G.left===3&&G.t<LEARN?.8:1);if(near&&!G.touched&&!G.told){G.told=true;hint('It is putting the light out. Grab it and pull.',0);}});
 // ---------- pointer
 const ray=new T.Raycaster(),nd=new T.Vector2(),pt={x:0,y:0};const setRay=e=>{pt.x=e.clientX;pt.y=e.clientY;nd.set(e.clientX/innerWidth*2-1,1-e.clientY/innerHeight*2);ray.setFromCamera(nd,cam);};
 const onPlane=z=>{const o=ray.ray.origin,d=ray.ray.direction,t=d.y<-.02?(z-o.y)/d.y:20,p=[o.x+d.x*t,-(o.z+d.z*t)],r=Math.hypot(...p),m=2.7;if(r>m){p[0]*=m/r;p[1]*=m/r;}p[1]=Math.max(p[1],-1.55);return p;};
+// one test for both the cursor and the press: on the mesh, or near it on the screen
+function pick(wide=1){const s=G.sim,v=G.view==='hull'?hull[G.body]:vis[G.body],c=s.com(),w=v3(...c).project(cam),dx=(w.x-nd.x)*innerWidth/2,dy=(w.y-nd.y)*innerHeight/2,d=Math.hypot(dx,dy),m=Math.min(innerWidth,innerHeight);
+  if(d<m*.6){const h=ray.intersectObject(v,true)[0];if(h)return[h.point.x,-h.point.z,h.point.y];}return d<Math.max(92,m*.17)*wide?[c[0],c[1],c[2]+.03]:null;}
+const canGrab=()=>G.sim&&!G.anim&&(G.mode==='night'||G.mode==='free');
+let hover=false,way=null;function showWay(x,y){if(way)return;const w=v3(...G.sim.com()).project(cam),tx=clamp((w.x+1)/2*innerWidth,24,innerWidth-24),ty=clamp((1-w.y)/2*innerHeight,24,innerHeight-24),e=$('#way'),at=(a,b,k,o)=>({transform:`translate(${a}px,${b}px) scale(${k})`,opacity:o});e.hidden=false;way=e.animate([{...at(x,y,.35,1),easing:'cubic-bezier(.3,0,.2,1)'},{...at(tx,ty,.35,1),offset:.6},at(tx,ty,1.5,0)],1000);way.onfinish=()=>{e.hidden=true;way=null;};}
 let drag=null;const lead=()=>{const p=onPlane(.05);G.lead=[p[0],Math.max(p[1],-.95)];};
 canvas.addEventListener('pointerdown',e=>{setRay(e);const s=G.sim;G.idle=0;if(!s||G.anim||!['night','free'].includes(G.mode))return;
-  const v=G.view==='hull'?hull[G.body]:vis[G.body],h=ray.intersectObject(v,true)[0];let p=h?[h.point.x,-h.point.z,h.point.y]:null;
-  if(!p){const c=s.com(),w=v3(...c).project(cam),dx=(w.x-nd.x)*innerWidth/2,dy=(w.y-nd.y)*innerHeight/2;if(Math.hypot(dx,dy)<Math.max(70,Math.min(innerWidth,innerHeight)*.13))p=[c[0],c[1],c[2]+.03];}
+  const p=pick(e.pointerType==='touch'?1.2:1);
   canvas.setPointerCapture(e.pointerId);
-  if(p){if(G.mode==='night'&&G.grip<.5){au.slip();return;}drag={k:'body',z:p[2]};s.hold={local:s.world2local(p),to:p,cap:1};G.touched=true;canvas.classList.add('held');}
-  else if(G.mode==='free'){drag={k:'lamp'};lead();}});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;setRay(e);G.idle=0;if(drag.k==='lamp')lead();});
+  if(p){if(G.mode==='night'&&G.grip<.5){au.slip();return;}drag={k:'body',z:p[2]};s.hold={local:s.world2local(p),to:p,cap:1};G.touched=true;canvas.classList.add('held');if(G.mode==='night'&&!G.ringTold){G.ringTold=true;hint('The ring is your grip. It tires.',3.5);}else if(G.told&&!G.toldOff){G.toldOff=true;hint('');}G.told=true;}
+  else if(G.mode==='free'){drag={k:'lamp'};lead();}else showWay(pt.x,pt.y);});
+canvas.addEventListener('pointermove',e=>{setRay(e);hover=e.pointerType!=='touch';if(!drag)return;G.idle=0;if(drag.k==='lamp')lead();});
 const drop=()=>{if(G.sim)G.sim.hold=null;drag=null;canvas.classList.remove('held');};for(const k of['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,drop);
 // ---------- buttons
 $('#go').onclick=()=>{au.start();$('#title').classList.add('off');G.touched=false;startNight('broom');rest();};
+$('#pick').onclick=()=>{if(G.mode!=='title')return;au.start();$('#title').classList.add('off');rest();const from=G.heartPos;st.clearTrail();begin('free');newSim('broom');readout();insert(from,1.35,()=>hint(small?'Pick a body below.':'Pick a body below. Drag the lantern to lead it.',5));};
 $('#again').onclick=()=>{au.start();G.touched=false;startNight(G.body);};
 $('#other').onclick=()=>{au.start();G.dawnTo=0;begin('free');const n=NAMES[(NAMES.indexOf(G.body)+2)%6];moveHeart(vis[n]?n:G.body);};
 $('#fight').onclick=()=>{if(G.anim)return;au.start();G.touched=false;startNight(G.body);};
@@ -75,7 +81,7 @@ $('#snd').onclick=()=>{au.start();const o=au.toggle();$('#snd').textContent=o?'S
 $('#how').onclick=()=>{$('#ab').innerHTML=about(results,thumbs);$('#about').showModal();$('#about').scrollTop=0;};$('#x').onclick=()=>$('#about').close();
 document.addEventListener('visibilitychange',()=>{G.last=0;if(document.hidden)drop();});
 // ---------- frame
-const focus=new T.Vector3(0,.1,.3),look=new T.Vector3(0,.2,.2),cp=new T.Vector3(0,.6,3),qI=new T.Quaternion();let camD=3,pn=0,first=true,fr=0,ft=0,pr=Math.min(devicePixelRatio||1,small?2:1.75);
+const focus=new T.Vector3(0,.1,.3),look=new T.Vector3(0,.2,.2),cp=new T.Vector3(0,.6,3),qI=new T.Quaternion();let hf=0,camD=3,pn=0,first=true,fr=0,ft=0,pr=Math.min(devicePixelRatio||1,small?2:1.75);
 const resize=()=>st.resize(innerWidth,innerHeight,pr);addEventListener('resize',resize);resize();
 function simulate(dt){const s=G.sim;if(!s)return;const night=G.mode==='night'||G.mode==='dying';
   if(G.mode==='night'){G.t+=dt;if(G.t>=NIGHT){G.mode='dying';s.stopWheel();au.rooster();if(G.left)hint('A rooster.',3);}}
@@ -86,10 +92,27 @@ function simulate(dt){const s=G.sim;if(!s)return;const night=G.mode==='night'||G
   const tg=G.active>=0?lamps[G.active].pos:[0,3];s.acc+=dt;let n=Math.min(40,Math.floor(s.acc/.002));s.acc-=n*.002;if(s.acc>.05)s.acc=0;const W=s.weight,mark=cs=>{for(const[x,y,f]of cs)if(Math.hypot(x,y)<3.2&&f>W*.01)st.stamp(x,y,.020+.016*Math.min(1,Math.sqrt(f/W)),(.0025+.006*Math.min(1,f/W))*1);};while(n-->0){s.step(tg);if(n%4===3)mark(s.readContacts());}s.sync();const c=s.com(),cs=s.readContacts(),sp=Math.hypot(s.v[0],s.v[1]);mark(cs);
   const jump=s.normal-pn;if(jump>W*1.1&&cs.length){const a=cs.reduce((p,q)=>q[2]>p[2]?q:p);au.hit(s.body,.05+.09*jump/W);if(jump>W*1.8)st.puff(a[0],a[1],0,Math.min(12,3+jump/W*1.5|0),.35);}pn=s.normal*.6+pn*.4;
   au.frame(s.body,s.v[8],Math.abs(s.v[6])+Math.abs(s.v[7]),sp,s.normal/W);
-  if(s.alive&&G.active>=0){const l=lamps[G.active];if((l.want||G.mode==='free')&&(!l.cool||s.t>l.cool)&&Math.hypot(l.pos[0]-c[0],l.pos[1]-c[1])<heartInfo().reach_m){l.cool=s.t+1.2;if(G.mode!=='dying')touch();}
+  if(G.mode==='night'&&s.alive){burnStep(dt,c);if(G.active>=0&&lamps[G.active].burn>=1)touch();}
+  if(s.alive&&G.active>=0){const l=lamps[G.active];if(G.mode==='free'&&(!l.cool||s.t>l.cool)&&Math.hypot(l.pos[0]-c[0],l.pos[1]-c[1])<heartInfo().reach_m){l.cool=s.t+1.2;touch();}
     if(G.mode==='night'){const b=nextLamp();if(b>=0&&b!==G.active){const d=i=>Math.hypot(lamps[i].pos[0]-c[0],lamps[i].pos[1]-c[1]);if(d(b)<d(G.active)-.5)G.active=b;}}}
   if(s.body==='basket'&&s.alive){G.face=s.R()[8]<-.5&&sp<.12?G.face+dt:0;if(G.face>1.6&&!(G.face>1.6+dt*1.5&&G.face%6>dt))hint('It cannot get up on its own. Turn it over.',5);}
 }
+// morning view: try 36 places to stand, take the one where no lantern or pole crosses the object or the words
+const tc=new T.PerspectiveCamera(),tv=new T.Vector3(),bx=new T.Box3(),bc=new T.Vector3();
+const words=()=>{const h=Math.min(.42,225/innerHeight),w=Math.min(340,innerWidth*.45)/innerWidth*2;return[-w-.04,w+.04,-1,-1+2*(h+.07)];};
+function objRect(c){bx.setFromObject(vis[G.body]);bx.getCenter(bc);let a=[9,-9,9,-9];for(let i=0;i<8;i++){tv.set(i&1?bx.max.x:bx.min.x,i&2?bx.max.y:bx.min.y,i&4?bx.max.z:bx.min.z).project(c);a=[Math.min(a[0],tv.x),Math.max(a[1],tv.x),Math.min(a[2],tv.y),Math.max(a[3],tv.y)];}const m=.05;return[a[0]-m,a[1]+m,a[2]-m,a[3]+m];}
+const inR=(p,q)=>p.x>q[0]&&p.x<q[1]&&p.y>q[2]&&p.y<q[3];
+// points of one lantern that lie: in front of the object, behind it, over the words, anywhere on screen
+function blocks(c,l,o,w){let a=0,far=0,b=0,e=0,hd=0;const f=new T.Vector3(0,0,-1).applyQuaternion(c.quaternion),od=tv.copy(bc).sub(c.position).dot(f);for(const q of l.pts){const d=tv.copy(q).sub(c.position).dot(f);if(d<.04)continue;tv.copy(q).project(c);if(inR(tv,o))d<od?a++:far++;if(w&&inR(tv,w))b++;if(w&&inR(tv,HD()))hd++;if(Math.abs(tv.x)<1&&Math.abs(tv.y)<1)e++;}return[a,b,e,far,hd];}
+const HD=()=>[-1,1,1-120/innerHeight,1];
+function clearView(me){const port=innerHeight/innerWidth,D=1.3*clamp(.62+.42*port,1,1.5),R=G.sim.R(),ha=Math.atan2(R[2],-R[5]),lies=G.body==='broom'&&Math.hypot(R[2],R[5])>.4,W=words();let best=0,bs=1e9;tc.fov=cam.fov;tc.aspect=innerWidth/innerHeight;tc.near=.05;tc.updateProjectionMatrix();
+  for(let i=-18;i<18;i++){const az=(G.az||0)+i*Math.PI/18,x=me.x+.2*Math.sin(az),z=me.z+.2*Math.cos(az),f=D*Math.cos(.72);tc.position.set(x-.14*x*Math.cos(az)+f*Math.sin(az),me.y+D*Math.sin(.72),z+f*Math.cos(az));tc.lookAt(x,me.y,z);tc.updateMatrixWorld();
+    let k=Math.abs(i)*.12+(lies?9*Math.abs(Math.cos(az-ha)):0);if(tc.position.z<-3.5||Math.abs(tc.position.x)>4.4)k+=60;const o=objRect(tc);for(const l of lamps){const[a,b,e,far,hd]=blocks(tc,l,o,W);k+=a*6+b*3+hd*.6+far*.7+e*.15;if(l.pts.some(q=>q.distanceTo(tc.position)<.3))k+=20;}
+    for(const n in heap)if(n!==G.body)for(const h of[.05,.3]){tv.set(heap[n].position.x,h,-heap[n].position.y).project(tc);if(tv.z<1&&Math.abs(tv.x)<1.15&&(inR(tv,o)||inR(tv,W)||tv.y>1-240/innerHeight&&tv.y<1.2))k+=6;}
+    for(let u=0;u<5;u++)for(let v=0;v<3;v++){tv.set(W[0]+(W[1]-W[0])*u/4,W[2]+(W[3]-W[2])*v/2,.5).unproject(tc).sub(tc.position);const t=-tc.position.y/tv.y;if(Math.hypot(tc.position.x+tv.x*t,tc.position.z+tv.z*t)>2.75)k+=.6;} // words read best on the pale sand
+    if(k<bs){bs=k;best=az;}}G.viewCost=bs;return best;}
+// whatever still crosses (also while the camera walks round) fades out
+function clearLamps(dt){const on=G.mode==='over'||G.mode==='dying';if(!on&&!lamps.some(l=>l.fade<1))return;const o=on&&objRect(cam),w=G.mode==='over'?words():null;for(const l of lamps){let to=1;if(on){const[a,b,,,hd]=blocks(cam,l,o,w);if(a||b||hd)to=0;}l.fade=clamp(l.fade+(to?dt*1.5:-dt*4),0,1);for(const m of l.mats){m.opacity=l.fade;m.depthWrite=l.fade>.98;}}}
 function draw(dt,time){const s=G.sim;if(!s)return;
   G.dawnTo=G.mode==='night'?.42*Math.pow(clamp((G.t-14)/(NIGHT-14),0,1),1.5):G.mode==='dying'?.42+.58*clamp((G.t-NIGHT)/9,0,1):G.mode==='over'?1:0;G.dawn+=(G.dawnTo-G.dawn)*Math.min(1,dt*(G.dawnTo<G.dawn?2.2:3));au.night=G.dawn<.4;document.body.classList.toggle('day',G.mode==='over'&&G.el>.5);
   $('#night i').style.transform=`scaleX(${clamp(G.t/NIGHT,0,1)})`;
@@ -103,19 +126,21 @@ function draw(dt,time){const s=G.sim;if(!s)return;
   if(G.mode==='free'){const l=lamps[0],a=new T.Vector3(l.pos[0],LAMP_Z+.185,-l.pos[1]),b=cam.position.clone().add(new T.Vector3(.75,1.05,-.5)),d=b.clone().sub(a),L=d.length();st.stick.position.copy(a).addScaledVector(d,.5);st.stick.scale.set(1,L,1);st.stick.quaternion.setFromUnitVectors(new T.Vector3(0,-1,0),d.normalize());}
   // camera: always on the near side, lights on the far side. Critically damped, never rolls.
   const c=s.com(),me=v3(c[0],c[1],.14),act=G.active>=0&&G.mode!=='over'?lamps[G.active].pos:null,port=innerHeight/innerWidth,close=G.view==='heart'&&G.mode==='free';
-  const lp=act?v3(act[0],act[1],.3):me.clone();const pull=lp.clone().sub(me);pull.multiplyScalar(close?.05:G.mode==='over'?0:.36);pull.clampLength(0,G.mode==='free'?1.3:.8);let tgt=me.clone().add(pull),sep=me.distanceTo(lp),D;
+  const lp=act?v3(act[0],act[1],.3):me.clone();const pull=lp.clone().sub(me);pull.multiplyScalar(close?.05:G.mode==='over'?0:.36);pull.clampLength(0,G.mode==='free'?1.3:.8);{const cz=Math.cos(G.az||0),sz1=Math.sin(G.az||0),lat=pull.x*cz-pull.z*sz1,m=camD*Math.tan(cam.fov*Math.PI/360)*Math.min(1.6,1/port)*.36,ex=lat-clamp(lat,-m,m);pull.x-=ex*cz;pull.z+=ex*sz1;} // the object never drifts to the edge
+  let tgt=me.clone().add(pull),sep=me.distanceTo(lp),D;
   const sz=SIZE[s.body];if(G.mode==='title'){tgt.set(port>1?-.13:-.42,port>1?.02:.21,1.05);D=port>1?2.3:1.62;}else if(G.mode==='over'){D=1.3;const q=port>1?.2:.2;tgt.x+=q*Math.sin(G.az||0);tgt.z+=q*Math.cos(G.az||0);}else if(close)D=.80+sep*.05;else D=5.0*sz-(pull.x*Math.sin(G.az||0)+pull.z*Math.cos(G.az||0))+sep*.10+(G.mode==='free'?Math.max(0,lp.z-me.z)*.45:0);
   if(G.mode==='free'&&!close)tgt.y-=.04;if(close)tgt.y-=.06;if(G.mode==='night'||G.mode==='enter'||G.mode==='dying')tgt.y+=-.03+.04*sep;
-  D*=G.mode==='title'?1:clamp(.62+.42*port,1,1.5);const kk=first?1:1-Math.exp(-dt*(G.anim?1.6:drag?.k==='body'?4:2.6));look.lerp(tgt,kk);camD+=(D-camD)*kk;const first2=first;first=false;
+  D*=G.mode==='title'?1:clamp(.62+.42*port,1,1.5);const kk=first?1:1-Math.exp(-dt*(G.anim?3.4:drag?.k==='body'?4:2.6));look.lerp(tgt,kk);camD+=(D-camD)*kk;const first2=first;first=false;
   const el=G.mode==='title'?.10:G.mode==='over'?.72:close?.40:.2;G.el=first2?el:G.el+(el-G.el)*kk;
   // morning: walk round until the handle and the rope show from the side
-  if(G.mode==='over'&&s.body==='broom'){const R=s.R(),a=Math.atan2(R[2],-R[5]);if(G.azT===undefined&&Math.hypot(R[2],R[5])>.4){const w=x=>Math.atan2(Math.sin(x),Math.cos(x)),o=[w(a+1.2),w(a-1.2)];G.azT=clamp(Math.abs(o[0])<Math.abs(o[1])?o[0]:o[1],-2,2);}}else if(G.mode!=='over'){
+  if(G.mode==='over'){G.overT+=dt;if(G.azT===undefined&&(G.overT>1.3||G.overT>.35&&Math.hypot(s.v[3],s.v[4],s.v[5])<.4))G.azT=clearView(me);}else if(G.mode!=='over'){
     // play: long bodies go handle first, so stand to the side of the way they travel instead of behind it
     if(!drag){if(act&&port<1&&!close&&SIDE[s.body]&&G.mode!=='title'){const w=x=>Math.atan2(Math.sin(x),Math.cos(x)),l=Math.atan2(lp.x-me.x,lp.z-me.z),m=G.mode==='free'?.95:.5,o=[clamp(w(l+1.85),-m,m),clamp(w(l-1.85),-m,m)],z=(G.az||0)+(me.x>0?.15:-.15);if(sep>.7)G.azT=Math.abs(o[0]-z)<Math.abs(o[1]-z)?o[0]:o[1];}else G.azT=0;}else G.azT=G.az;}
   G.az=(G.az||0)+((G.azT||0)-(G.az||0))*(1-Math.exp(-dt*(G.mode==='over'?1.1:.8)));const flat=camD*Math.cos(G.el),ax=look.x*-.14*Math.cos(G.az);
-  cam.position.set(look.x+ax+flat*Math.sin(G.az),look.y+camD*Math.sin(G.el),look.z+flat*Math.cos(G.az));cam.lookAt(look);dbg.cam&&dbg.cam(cam,look,dt);
+  cam.position.set(look.x+ax+flat*Math.sin(G.az),look.y+camD*Math.sin(G.el),look.z+flat*Math.cos(G.az));cam.lookAt(look);dbg.cam&&dbg.cam(cam,look,dt);cam.updateMatrixWorld();clearLamps(dt);
   const ph=$('#panel').hidden?0:($('#panel').offsetHeight+16)*.5;G.off=(G.off||0)+(ph-(G.off||0))*Math.min(1,dt*4);if(G.off>.5)cam.setViewOffset(innerWidth,innerHeight,0,G.off,innerWidth,innerHeight);else if(cam.view){cam.clearViewOffset();}
   st.dustStep(dt);st.lights(dt,time,G.mode==='over'?-1:G.active,G.dawn,me);st.flush();R.render(S,cam);if(G.view==='heart'&&G.mode==='free'&&inside&&!dbg.insetOff)inset();if(dbg.heartFull)heartFull();
+  if(!drag&&++hf%5===0){if(hover)ray.setFromCamera(nd,cam);canvas.classList.toggle('can',!!(hover&&canGrab()&&pick()));}
   const g=$('#grip'),show=G.mode==='night'&&(drag?.k==='body'||G.grip<.98);g.toggleAttribute('hidden',!show);if(show){g.style.left=pt.x+'px';g.style.top=pt.y+'px';$('#ga').setAttribute('stroke-dasharray',`${G.grip*100} 100`);}
 }
 function frame(t){requestAnimationFrame(frame);if(dbg.manual)return;if($('#about').open){G.last=0;return;}const dt=G.last?Math.min(.05,(t-G.last)/1000):.016;
@@ -126,6 +151,6 @@ let resting=null;const rest=()=>resting??=(async()=>{for(const n of NAMES)if(!vi
 (async()=>{const go=$('#go');let a=0;try{
   const [,,r]=await Promise.all([initPhysics(p=>{a=p;$('#pc').textContent=Math.round(p*92);}),loadBody('broom'),fetch(import.meta.env.BASE_URL+'data/results.json').then(r=>r.json())]);results=r;await ensure('broom');
   newSim('broom');const h=heartInfo().spec.diameter/2;G.heartPos=[-.30,-1.42,h];heartG.quaternion.setFromEuler(new T.Euler(.25,.1,.6));st.stamp(-.30,-1.42,.03,.01);
-  requestAnimationFrame(frame);go.disabled=false;go.textContent='Put the heart in';setTimeout(rest,1500);
+  requestAnimationFrame(frame);go.disabled=false;go.textContent='Put the heart in';$('#pick').hidden=false;setTimeout(rest,1500);
 }catch(e){console.error(e);go.textContent='Could not start. Reload to try again.';go.disabled=false;go.onclick=()=>location.reload();}})();
-window.dokkaebi={T,setRay,pt,drag:()=>drag,IC,IS,dbg,simulate,begin,newSim,insert,audio:au,NAMES,G,st,runTest,Sim,rest,fps:()=>1000/ft,pr:()=>pr,step(dt,time){simulate(dt);draw(dt,time);},startNight,moveHeart,setView,setGait,loadBody,vis,hull};
+window.dokkaebi={pick,cam,lamps,clearView,blocks,objRect,words,T,setRay,pt,drag:()=>drag,IC,IS,dbg,simulate,begin,newSim,insert,audio:au,NAMES,G,st,runTest,Sim,rest,fps:()=>1000/ft,pr:()=>pr,step(dt,time){simulate(dt);draw(dt,time);},startNight,moveHeart,setView,setGait,loadBody,vis,hull};

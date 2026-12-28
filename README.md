@@ -4,7 +4,7 @@
 
 A robot with one machine part. A sealed 85 mm heart holds a tungsten wheel at 14,000 rpm on two gimbal axes. Tilting the wheel twists whatever holds it. There are no legs, no driven wheels on the ground and no joints in the object. Put the heart in a broom, a pestle, a sieve, a winnowing basket, a cauldron or a broken jar, and the shape of the object decides how it moves.
 
-In Korean folk tales a man wrestles a dokkaebi all night and finds a broom in the morning. Here you do the wrestling: keep it away from three lanterns until dawn.
+In Korean folk tales a man wrestles a dokkaebi all night and finds a broom in the morning. Here you do the wrestling: keep it away from three lanterns until dawn. A light goes out after about a second with the object under it. On a first night the first light holds for 25 seconds (`results/first_light_v5.json`).
 
 This is a simulation. No physical robot was built.
 
