@@ -39,7 +39,7 @@ function newSim(n,x=START.x,y=START.y,yaw=null){lamps.forEach(l=>l.cool=0);const
 const heartHome=()=>{const s=G.sim;return s.local2world(s.P.heart_pos);};
 function insert(from,dur,then){const a=[...from];G.anim={t:0,dur,f(u){const to=heartHome(),e=u*u*(3-2*u),h=.38*Math.sin(Math.PI*Math.min(1,u*1.02));G.heartPos=[0,1,2].map(i=>a[i]+(to[i]-a[i])*e+(i===2?h:0));G.spinShow=Math.min(1,u*1.6);},end(){au.seat();G.sim.wake();st.puff(G.sim.q[0],G.sim.q[1],0,10,.5);then&&then();}};}
 function begin(mode){G.mode=mode;G.t=0;G.grip=1;G.left=3;G.idle=0;$('#end').hidden=true;$('#panel').hidden=mode==='night';$('#night').hidden=mode!=='night';document.body.classList.add('play');document.body.classList.toggle('free',mode==='free');
-  lamps.forEach((l,i)=>{l.cool=0;l.pos=[...l.home];l.want=mode==='night'||i===0?1:0;l.pole.visible=mode==='night';});st.stick.visible=mode==='free';if(mode==='free'){G.lead=[...lamps[0].pos];G.active=0;}}
+  lamps.forEach((l,i)=>{l.cool=0;l.pos=[...l.home];l.want=mode==='night'||i===0?1:0;l.pole.visible=mode==='night';l.piv.visible=mode==='night'||i===0;});st.stick.visible=mode==='free';if(mode==='free'){G.lead=[...lamps[0].pos];G.active=0;}}
 function startNight(n=G.body){G.dawnTo=0;G.left=3;st.clearTrail();setView('skin');$('#gw').hidden=true;$('#wrong').setAttribute('aria-pressed',false);begin('night');G.mode='enter';
   const from=G.sim&&G.sim.alive?heartHome():G.heartPos;newSim(n);G.active=0;insert(from,1.35,()=>{G.mode='night';hint('Grab it. Keep it away from the lights until dawn.',5);});}
 function moveHeart(n){if(G.anim||!vis[n])return;const from=heartHome();const c=G.sim.com();G.dawnTo=0;if(G.mode!=='free')begin('free');G.sim.die();G.mode='free';newSim(n,clamp(c[0]+(c[0]>0?-.7:.7),-1.4,1.4),clamp(c[1]-.2,-1.3,.9));readout();
