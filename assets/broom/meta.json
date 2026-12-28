@@ -1,0 +1,70 @@
+{
+ "name": "broom",
+ "name_ko": "수수 빗자루",
+ "name_en": "broom",
+ "units": "m, kg",
+ "frame": "Z up, origin = centre of mass of the empty object (heart not included)",
+ "visual_frame": "visual.glb is glTF Y up: (x,y,z)_mujoco = (x,-z,y)_glb, same origin",
+ "raw_scale": 0.22113992010074776,
+ "raw_com_offset": [
+  0.004731433435406721,
+  0.0002141821723948608,
+  0.08915711640839502
+ ],
+ "extents": [
+  0.3488,
+  0.2629,
+  0.42
+ ],
+ "bounds": [
+  [
+   -0.1693,
+   -0.1304,
+   -0.1217
+  ],
+  [
+   0.1795,
+   0.1326,
+   0.2983
+  ]
+ ],
+ "mass": 0.5589,
+ "inertia": [
+  [
+   0.0050365,
+   -0.0001473,
+   6.83e-05
+  ],
+  [
+   -0.0001473,
+   0.0060446,
+   0.0001778
+  ],
+  [
+   6.83e-05,
+   0.0001778,
+   0.0042602
+  ]
+ ],
+ "material": "tied sorghum bristles, bulk",
+ "density": 50,
+ "mass_model": "solid",
+ "wall_thickness": null,
+ "mesh_volume": 0.011177518859583263,
+ "mesh_area": 0.38401274598003776,
+ "heart_slot": {
+  "center": [
+   0.0086,
+   0.0007,
+   -0.0054
+  ],
+  "max_sphere_diameter": 0.2105,
+  "note": "largest free sphere found by sampling; pocket mass NOT removed for solid objects"
+ },
+ "collision": {
+  "parts": 16,
+  "surface_error_mean_mm": 4.0,
+  "surface_error_p95_mm": 8.38,
+  "method": "CoACD on 8k-face mesh"
+ }
+}

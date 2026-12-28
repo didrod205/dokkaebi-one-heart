@@ -1,0 +1,70 @@
+{
+ "name": "cauldron",
+ "name_ko": "무쇠솥",
+ "name_en": "cauldron",
+ "units": "m, kg",
+ "frame": "Z up, origin = centre of mass of the empty object (heart not included)",
+ "visual_frame": "visual.glb is glTF Y up: (x,y,z)_mujoco = (x,-z,y)_glb, same origin",
+ "raw_scale": 0.10539212580756847,
+ "raw_com_offset": [
+  0.0002185445384151431,
+  -0.00017147175500674316,
+  0.004336981724159981
+ ],
+ "extents": [
+  0.2,
+  0.2001,
+  0.1761
+ ],
+ "bounds": [
+  [
+   -0.1,
+   -0.1,
+   -0.0839
+  ],
+  [
+   0.1,
+   0.1001,
+   0.0922
+  ]
+ ],
+ "mass": 2.7193,
+ "inertia": [
+  [
+   0.01299,
+   -1.9e-06,
+   1.4e-06
+  ],
+  [
+   -1.9e-06,
+   0.0130401,
+   3.2e-06
+  ],
+  [
+   1.4e-06,
+   3.2e-06,
+   0.0152497
+  ]
+ ],
+ "material": "grey cast iron, 3.5 mm wall",
+ "density": 7200,
+ "mass_model": "shell",
+ "wall_thickness": 0.0035,
+ "mesh_volume": 0.002603733791831431,
+ "mesh_area": 0.10790822005883881,
+ "heart_slot": {
+  "center": [
+   -0.0,
+   -0.0001,
+   0.0033
+  ],
+  "max_sphere_diameter": 0.1368,
+  "note": "largest free sphere found by sampling; pocket mass NOT removed for solid objects"
+ },
+ "collision": {
+  "parts": 16,
+  "surface_error_mean_mm": 1.29,
+  "surface_error_p95_mm": 2.92,
+  "method": "CoACD on 8k-face mesh"
+ }
+}

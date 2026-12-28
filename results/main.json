@@ -1,0 +1,452 @@
+{
+ "broom": {
+  "train_steps": 15990784,
+  "task": {
+   "n": 40,
+   "success3": 1.0,
+   "n_facedown_start": 0,
+   "success3_facedown": null,
+   "success3_other": 1.0,
+   "at_least1": 1.0,
+   "lamps_mean": 13.55,
+   "speed_toward": 0.4501470939956555,
+   "speed_path": 0.5471821040625104,
+   "t3_median": 12.86,
+   "blown": 0
+  },
+  "task_with_shoves": {
+   "n": 40,
+   "success3": 1.0,
+   "n_facedown_start": 0,
+   "success3_facedown": null,
+   "success3_other": 1.0,
+   "at_least1": 1.0,
+   "lamps_mean": 13.1,
+   "speed_toward": 0.4450686528254746,
+   "speed_path": 0.5724251601200162,
+   "t3_median": 13.34,
+   "blown": 0
+  },
+  "push": {
+   "0.5": {
+    "n": 40,
+    "mult": 0.5,
+    "base_speed": 0.49155461720965243,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.1223563627962515
+   },
+   "1.0": {
+    "n": 40,
+    "mult": 1.0,
+    "base_speed": 0.49155461720965243,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.1585236966223754
+   },
+   "2.0": {
+    "n": 40,
+    "mult": 2.0,
+    "base_speed": 0.49155461720965243,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.29367642301246805
+   }
+  },
+  "gait": {
+   "net_speed": 0.6092,
+   "path_speed": 0.655,
+   "slip_per_path": 0.0692,
+   "air_frac": 0.2107,
+   "roll_share_x": 0.1458,
+   "roll_share_y": 0.2522,
+   "roll_share_z": 0.602,
+   "bob_mm": 9.4215,
+   "rev_per_s": 0.957,
+   "bob_hz": 1.8083,
+   "net_each_start": [
+    0.627,
+    0.583,
+    0.613,
+    0.632,
+    0.61,
+    0.591
+   ]
+  }
+ },
+ "pestle": {
+  "train_steps": 23986176,
+  "task": {
+   "n": 40,
+   "success3": 0.575,
+   "n_facedown_start": 3,
+   "success3_facedown": 0.6666666666666666,
+   "success3_other": 0.5675675675675675,
+   "at_least1": 0.725,
+   "lamps_mean": 3.225,
+   "speed_toward": 0.11917522092532933,
+   "speed_path": 0.1586089999384386,
+   "t3_median": 27.8,
+   "blown": 0
+  },
+  "task_with_shoves": {
+   "n": 40,
+   "success3": 0.55,
+   "n_facedown_start": 5,
+   "success3_facedown": 0.6,
+   "success3_other": 0.5428571428571428,
+   "at_least1": 0.85,
+   "lamps_mean": 3.0,
+   "speed_toward": 0.11350234300962721,
+   "speed_path": 0.16953662117786877,
+   "t3_median": 27.6,
+   "blown": 0
+  },
+  "push": {
+   "0.5": {
+    "n": 40,
+    "mult": 0.5,
+    "base_speed": 0.2193627934662048,
+    "recovered": 0.95,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.05853395475915846
+   },
+   "1.0": {
+    "n": 40,
+    "mult": 1.0,
+    "base_speed": 0.2193627934662048,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.09280110684797041
+   },
+   "2.0": {
+    "n": 40,
+    "mult": 2.0,
+    "base_speed": 0.2193627934662048,
+    "recovered": 0.925,
+    "t_rec_median": 0.16,
+    "disp_during_shove": 0.2596790745707441
+   }
+  },
+  "gait": {
+   "net_speed": 0.2729,
+   "path_speed": 0.2922,
+   "slip_per_path": 0.0425,
+   "air_frac": 0.0517,
+   "roll_share_x": 0.9956,
+   "roll_share_y": 0.002,
+   "roll_share_z": 0.0024,
+   "bob_mm": 3.0635,
+   "rev_per_s": 0.8896,
+   "bob_hz": 2.15,
+   "net_each_start": [
+    0.274,
+    0.324,
+    0.2,
+    0.265,
+    0.25,
+    0.325
+   ]
+  }
+ },
+ "sieve": {
+  "train_steps": 23986176,
+  "task": {
+   "n": 40,
+   "success3": 0.975,
+   "n_facedown_start": 5,
+   "success3_facedown": 1.0,
+   "success3_other": 0.9714285714285714,
+   "at_least1": 1.0,
+   "lamps_mean": 13.575,
+   "speed_toward": 0.4502175759229162,
+   "speed_path": 0.5382195047511352,
+   "t3_median": 12.68,
+   "blown": 0
+  },
+  "task_with_shoves": {
+   "n": 40,
+   "success3": 0.95,
+   "n_facedown_start": 11,
+   "success3_facedown": 0.8181818181818182,
+   "success3_other": 1.0,
+   "at_least1": 1.0,
+   "lamps_mean": 9.625,
+   "speed_toward": 0.3246350577678727,
+   "speed_path": 0.4355175035267212,
+   "t3_median": 16.740000000000002,
+   "blown": 0
+  },
+  "push": {
+   "0.5": {
+    "n": 40,
+    "mult": 0.5,
+    "base_speed": 0.45352800153947487,
+    "recovered": 0.675,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.11775458940468238
+   },
+   "1.0": {
+    "n": 40,
+    "mult": 1.0,
+    "base_speed": 0.45352800153947487,
+    "recovered": 0.725,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.15404374583764469
+   },
+   "2.0": {
+    "n": 40,
+    "mult": 2.0,
+    "base_speed": 0.45352800153947487,
+    "recovered": 0.75,
+    "t_rec_median": 1.0,
+    "disp_during_shove": 0.2902998479747251
+   }
+  },
+  "gait": {
+   "net_speed": 0.6154,
+   "path_speed": 0.6321,
+   "slip_per_path": 0.0277,
+   "air_frac": 0.1336,
+   "roll_share_x": 0.0879,
+   "roll_share_y": 0.064,
+   "roll_share_z": 0.8481,
+   "bob_mm": 15.2751,
+   "rev_per_s": 0.7709,
+   "bob_hz": 1.15,
+   "net_each_start": [
+    0.711,
+    0.612,
+    0.682,
+    0.766,
+    0.132,
+    0.791
+   ]
+  }
+ },
+ "basket": {
+  "train_steps": 15990784,
+  "task": {
+   "n": 40,
+   "success3": 0.65,
+   "n_facedown_start": 12,
+   "success3_facedown": 0.0,
+   "success3_other": 0.9285714285714286,
+   "at_least1": 0.65,
+   "lamps_mean": 8.275,
+   "speed_toward": 0.2811867474156069,
+   "speed_path": 0.3325561760144648,
+   "t3_median": 12.82,
+   "blown": 0
+  },
+  "task_with_shoves": {
+   "n": 40,
+   "success3": 0.525,
+   "n_facedown_start": 16,
+   "success3_facedown": 0.0,
+   "success3_other": 0.875,
+   "at_least1": 0.575,
+   "lamps_mean": 6.35,
+   "speed_toward": 0.22054321613641378,
+   "speed_path": 0.2728536710019492,
+   "t3_median": 14.32,
+   "blown": 0
+  },
+  "push": {
+   "0.5": {
+    "n": 40,
+    "mult": 0.5,
+    "base_speed": 0.33835791812864474,
+    "recovered": 0.675,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.08739033826582135
+   },
+   "1.0": {
+    "n": 40,
+    "mult": 1.0,
+    "base_speed": 0.33835791812864474,
+    "recovered": 0.65,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.12554885292689671
+   },
+   "2.0": {
+    "n": 40,
+    "mult": 2.0,
+    "base_speed": 0.33835791812864474,
+    "recovered": 0.6,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.27298869872490866
+   }
+  },
+  "gait": {
+   "net_speed": 0.2568,
+   "path_speed": 0.2781,
+   "slip_per_path": 0.124,
+   "air_frac": 0.1561,
+   "roll_share_x": 0.3472,
+   "roll_share_y": 0.4465,
+   "roll_share_z": 0.2064,
+   "bob_mm": 4.2695,
+   "rev_per_s": 0.5641,
+   "bob_hz": 4.2583,
+   "net_each_start": [
+    0.0,
+    0.497,
+    0.537,
+    0.0,
+    0.0,
+    0.507
+   ]
+  }
+ },
+ "cauldron": {
+  "train_steps": 15990784,
+  "task": {
+   "n": 40,
+   "success3": 0.975,
+   "n_facedown_start": 9,
+   "success3_facedown": 1.0,
+   "success3_other": 0.967741935483871,
+   "at_least1": 0.975,
+   "lamps_mean": 9.525,
+   "speed_toward": 0.31926226884188036,
+   "speed_path": 0.43601461536425823,
+   "t3_median": 17.4,
+   "blown": 0
+  },
+  "task_with_shoves": {
+   "n": 40,
+   "success3": 1.0,
+   "n_facedown_start": 16,
+   "success3_facedown": 1.0,
+   "success3_other": 1.0,
+   "at_least1": 1.0,
+   "lamps_mean": 8.575,
+   "speed_toward": 0.29988049599644484,
+   "speed_path": 0.4696080091890172,
+   "t3_median": 19.299999999999997,
+   "blown": 0
+  },
+  "push": {
+   "0.5": {
+    "n": 40,
+    "mult": 0.5,
+    "base_speed": 0.38374520215721447,
+    "recovered": 0.95,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.0949957719033552
+   },
+   "1.0": {
+    "n": 40,
+    "mult": 1.0,
+    "base_speed": 0.38374520215721447,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.13827657111071295
+   },
+   "2.0": {
+    "n": 40,
+    "mult": 2.0,
+    "base_speed": 0.38374520215721447,
+    "recovered": 0.975,
+    "t_rec_median": 0.6,
+    "disp_during_shove": 0.27825822855042903
+   }
+  },
+  "gait": {
+   "net_speed": 0.4292,
+   "path_speed": 0.5024,
+   "slip_per_path": 0.0145,
+   "air_frac": 0.1524,
+   "roll_share_x": 0.0807,
+   "roll_share_y": 0.0826,
+   "roll_share_z": 0.8367,
+   "bob_mm": 5.1833,
+   "rev_per_s": 0.9847,
+   "bob_hz": 0.85,
+   "net_each_start": [
+    0.441,
+    0.404,
+    0.471,
+    0.388,
+    0.422,
+    0.45
+   ]
+  }
+ },
+ "jar": {
+  "train_steps": 15990784,
+  "task": {
+   "n": 40,
+   "success3": 0.975,
+   "n_facedown_start": 1,
+   "success3_facedown": 1.0,
+   "success3_other": 0.9743589743589743,
+   "at_least1": 0.975,
+   "lamps_mean": 10.775,
+   "speed_toward": 0.3596861888352121,
+   "speed_path": 0.5025773880746642,
+   "t3_median": 15.08,
+   "blown": 0
+  },
+  "task_with_shoves": {
+   "n": 40,
+   "success3": 1.0,
+   "n_facedown_start": 4,
+   "success3_facedown": 1.0,
+   "success3_other": 1.0,
+   "at_least1": 1.0,
+   "lamps_mean": 9.4,
+   "speed_toward": 0.3214414814890231,
+   "speed_path": 0.553678885256319,
+   "t3_median": 18.42,
+   "blown": 0
+  },
+  "push": {
+   "0.5": {
+    "n": 40,
+    "mult": 0.5,
+    "base_speed": 0.413787677912533,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.11749267040985759
+   },
+   "1.0": {
+    "n": 40,
+    "mult": 1.0,
+    "base_speed": 0.413787677912533,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.15471930044564616
+   },
+   "2.0": {
+    "n": 40,
+    "mult": 2.0,
+    "base_speed": 0.413787677912533,
+    "recovered": 1.0,
+    "t_rec_median": 0.0,
+    "disp_during_shove": 0.2880769749189605
+   }
+  },
+  "gait": {
+   "net_speed": 0.4552,
+   "path_speed": 0.5459,
+   "slip_per_path": 0.0162,
+   "air_frac": 0.1732,
+   "roll_share_x": 0.1361,
+   "roll_share_y": 0.1504,
+   "roll_share_z": 0.7136,
+   "bob_mm": 5.1117,
+   "rev_per_s": 0.9051,
+   "bob_hz": 1.2,
+   "net_each_start": [
+    0.461,
+    0.477,
+    0.423,
+    0.46,
+    0.463,
+    0.446
+   ]
+  }
+ }
+}

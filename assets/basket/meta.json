@@ -1,0 +1,70 @@
+{
+ "name": "basket",
+ "name_ko": "키",
+ "name_en": "winnowing basket",
+ "units": "m, kg",
+ "frame": "Z up, origin = centre of mass of the empty object (heart not included)",
+ "visual_frame": "visual.glb is glTF Y up: (x,y,z)_mujoco = (x,-z,y)_glb, same origin",
+ "raw_scale": 0.26345129472152595,
+ "raw_com_offset": [
+  0.000866306716046164,
+  -0.017028217783309103,
+  0.04909719293988868
+ ],
+ "extents": [
+  0.4899,
+  0.5,
+  0.2049
+ ],
+ "bounds": [
+  [
+   -0.2446,
+   -0.2663,
+   -0.0545
+  ],
+  [
+   0.2452,
+   0.2337,
+   0.1504
+  ]
+ ],
+ "mass": 0.5959,
+ "inertia": [
+  [
+   0.014009,
+   -1.8e-05,
+   8e-06
+  ],
+  [
+   -1.8e-05,
+   0.0136111,
+   -0.003349
+  ],
+  [
+   8e-06,
+   -0.003349,
+   0.0235856
+  ]
+ ],
+ "material": "woven willow, bulk (willow 500 x 0.6 fill)",
+ "density": 300,
+ "mass_model": "hollow",
+ "wall_thickness": 0.0066,
+ "mesh_volume": 0.001986376089877674,
+ "mesh_area": 0.6059276973453168,
+ "heart_slot": {
+  "center": [
+   0.0016,
+   0.0947,
+   0.0396
+  ],
+  "max_sphere_diameter": 0.1524,
+  "note": "largest free sphere found by sampling; pocket mass NOT removed for solid objects"
+ },
+ "collision": {
+  "parts": 16,
+  "surface_error_mean_mm": 5.44,
+  "surface_error_p95_mm": 11.62,
+  "method": "CoACD on 8k-face mesh"
+ }
+}

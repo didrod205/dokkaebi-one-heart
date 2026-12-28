@@ -1,0 +1,80 @@
+{
+ "broom": {
+  "n": 100,
+  "success3": 1.0,
+  "n_facedown_start": 0,
+  "success3_facedown": null,
+  "success3_other": 1.0,
+  "at_least1": 1.0,
+  "lamps_mean": 13.87,
+  "speed_toward": 0.4653265963233807,
+  "speed_path": 0.5649711548583665,
+  "t3_median": 12.72,
+  "blown": 0
+ },
+ "pestle": {
+  "n": 100,
+  "success3": 0.5,
+  "n_facedown_start": 13,
+  "success3_facedown": 0.6153846153846154,
+  "success3_other": 0.4827586206896552,
+  "at_least1": 0.77,
+  "lamps_mean": 3.18,
+  "speed_toward": 0.11770320385826624,
+  "speed_path": 0.15489836075365027,
+  "t3_median": 27.18,
+  "blown": 0
+ },
+ "sieve": {
+  "n": 100,
+  "success3": 0.92,
+  "n_facedown_start": 23,
+  "success3_facedown": 0.7391304347826086,
+  "success3_other": 0.974025974025974,
+  "at_least1": 1.0,
+  "lamps_mean": 11.92,
+  "speed_toward": 0.39704102545005016,
+  "speed_path": 0.47121621705869454,
+  "t3_median": 12.239999999999998,
+  "blown": 0
+ },
+ "basket": {
+  "n": 100,
+  "success3": 0.6,
+  "n_facedown_start": 33,
+  "success3_facedown": 0.0,
+  "success3_other": 0.8955223880597015,
+  "at_least1": 0.6,
+  "lamps_mean": 7.85,
+  "speed_toward": 0.2637904722105117,
+  "speed_path": 0.3144881932456762,
+  "t3_median": 13.74,
+  "blown": 0
+ },
+ "cauldron": {
+  "n": 100,
+  "success3": 0.95,
+  "n_facedown_start": 35,
+  "success3_facedown": 0.9428571428571428,
+  "success3_other": 0.9538461538461539,
+  "at_least1": 0.99,
+  "lamps_mean": 9.05,
+  "speed_toward": 0.3090086687912606,
+  "speed_path": 0.42468969135132784,
+  "t3_median": 17.72,
+  "blown": 0
+ },
+ "jar": {
+  "n": 100,
+  "success3": 0.99,
+  "n_facedown_start": 3,
+  "success3_facedown": 0.6666666666666666,
+  "success3_other": 1.0,
+  "at_least1": 1.0,
+  "lamps_mean": 10.86,
+  "speed_toward": 0.3637752883940558,
+  "speed_path": 0.5102843487179569,
+  "t3_median": 16.4,
+  "blown": 0
+ }
+}

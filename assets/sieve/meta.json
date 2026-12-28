@@ -1,0 +1,70 @@
+{
+ "name": "sieve",
+ "name_ko": "체",
+ "name_en": "sieve",
+ "units": "m, kg",
+ "frame": "Z up, origin = centre of mass of the empty object (heart not included)",
+ "visual_frame": "visual.glb is glTF Y up: (x,y,z)_mujoco = (x,-z,y)_glb, same origin",
+ "raw_scale": 0.18961480001859793,
+ "raw_com_offset": [
+  0.004170575782103289,
+  -0.000616674933090925,
+  0.0297724317148694
+ ],
+ "extents": [
+  0.36,
+  0.3568,
+  0.1093
+ ],
+ "bounds": [
+  [
+   -0.1762,
+   -0.1788,
+   -0.0248
+  ],
+  [
+   0.1838,
+   0.178,
+   0.0845
+  ]
+ ],
+ "mass": 0.6085,
+ "inertia": [
+  [
+   0.006079,
+   6.1e-06,
+   1.08e-05
+  ],
+  [
+   6.1e-06,
+   0.0063647,
+   2e-07
+  ],
+  [
+   1.08e-05,
+   2e-07,
+   0.0118744
+  ]
+ ],
+ "material": "bent wood hoop and mesh, bulk density chosen so mass is near the documented 0.5 kg",
+ "density": 230,
+ "mass_model": "hollow",
+ "wall_thickness": 0.0136,
+ "mesh_volume": 0.0026457274282783564,
+ "mesh_area": 0.38878907163597215,
+ "heart_slot": {
+  "center": [
+   0.0171,
+   0.009,
+   0.0383
+  ],
+  "max_sphere_diameter": 0.0875,
+  "note": "largest free sphere found by sampling; pocket mass NOT removed for solid objects"
+ },
+ "collision": {
+  "parts": 16,
+  "surface_error_mean_mm": 4.24,
+  "surface_error_p95_mm": 9.68,
+  "method": "CoACD on 8k-face mesh"
+ }
+}

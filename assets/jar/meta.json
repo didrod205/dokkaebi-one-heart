@@ -1,0 +1,70 @@
+{
+ "name": "jar",
+ "name_ko": "깨진 옹기 항아리",
+ "name_en": "broken jar",
+ "units": "m, kg",
+ "frame": "Z up, origin = centre of mass of the empty object (heart not included)",
+ "visual_frame": "visual.glb is glTF Y up: (x,y,z)_mujoco = (x,-z,y)_glb, same origin",
+ "raw_scale": 0.11972574116679892,
+ "raw_com_offset": [
+  0.00029648134701516955,
+  -0.0012760644841882174,
+  0.010530525701112948
+ ],
+ "extents": [
+  0.2274,
+  0.2253,
+  0.22
+ ],
+ "bounds": [
+  [
+   -0.1136,
+   -0.1137,
+   -0.0996
+  ],
+  [
+   0.1138,
+   0.1116,
+   0.1204
+  ]
+ ],
+ "mass": 2.1321,
+ "inertia": [
+  [
+   0.0168521,
+   -8e-06,
+   1.02e-05
+  ],
+  [
+   -8e-06,
+   0.016889,
+   -0.0002469
+  ],
+  [
+   1.02e-05,
+   -0.0002469,
+   0.0167491
+  ]
+ ],
+ "material": "fired earthenware",
+ "density": 2150,
+ "mass_model": "hollow",
+ "wall_thickness": 0.0069,
+ "mesh_volume": 0.0009916724153308171,
+ "mesh_area": 0.2861847735308398,
+ "heart_slot": {
+  "center": [
+   0.0001,
+   -0.0009,
+   0.0184
+  ],
+  "max_sphere_diameter": 0.2027,
+  "note": "largest free sphere found by sampling; pocket mass NOT removed for solid objects"
+ },
+ "collision": {
+  "parts": 16,
+  "surface_error_mean_mm": 3.95,
+  "surface_error_p95_mm": 10.37,
+  "method": "CoACD on 8k-face mesh"
+ }
+}

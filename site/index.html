@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dokkaebi: One Heart, Any Body</title><meta name="description" content="A machine with no legs and no wheels. Put its heart in a thrown-away object and wrestle it until dawn. Real-time physics in the browser.">
+<meta property="og:title" content="Dokkaebi: One Heart, Any Body"><meta property="og:description" content="One machine. Six thrown-away bodies."><meta property="og:image" content="https://didrod205.github.io/dokkaebi-one-heart/og.jpg"><meta name="theme-color" content="#0a0e18">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230a0e18'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb066'/%3E%3C/svg%3E"></head>
+<body><canvas id="c" aria-label="A moonlit sand ring with paper lanterns and an old household object"></canvas>
+<header><span class="nm">Dokkaebi</span><nav><button id="snd" aria-pressed="true">Sound on</button><button id="how">How it was made</button></nav></header>
+<main id="title"><h1>Dokkaebi</h1><p class="sub">One Heart, Any Body</p><p class="one">One machine. Six thrown-away bodies.</p><button id="go" class="pri" disabled>Loading <span id="pc">0</span>%</button><p class="tale">In Korean folk tales, a man wrestles a dokkaebi all night. In the morning he finds a broom.</p></main>
+<div id="hint" role="status"></div>
+<div id="night" hidden><i></i></div>
+<div id="end" hidden><p class="big"></p><p class="small"></p><div><button id="other" class="pri">Try another body</button><button id="again" class="sec">Wrestle again</button></div></div>
+<section id="panel" hidden><p id="read"></p><div class="row" id="bodies" role="group" aria-label="Body"></div>
+<div id="gw" hidden><p class="lab">Whose walk is in the heart?</p><div class="row gaits" id="gaits" role="group" aria-label="Whose walk"></div></div>
+<div class="tools"><div class="seg" id="view" role="group" aria-label="View"><button data-v="skin" aria-pressed="true">Skin</button><button data-v="heart" aria-pressed="false">Heart</button><button data-v="hull" aria-pressed="false">Collision</button></div><button id="wrong" class="sec" aria-pressed="false">Wrong walk</button><button id="fight" class="pri">Wrestle till dawn</button></div></section>
+<svg id="grip" viewBox="0 0 60 60" hidden><circle cx="30" cy="30" r="25"/><circle id="ga" cx="30" cy="30" r="25" pathLength="100" stroke-dasharray="100 100"/></svg>
+<dialog id="about"><button id="x" class="sec">Close</button><article id="ab"></article></dialog>
+<script type="module" src="/src/main.js"></script></body></html>

@@ -1,0 +1,109 @@
+{
+ "spec": {
+  "diameter": 0.085,
+  "wheel": {
+   "mass": 0.36578260270238067,
+   "Iz": 0.00014609175840932728,
+   "It": 7.967930300533327e-05,
+   "speed_rpm": 14000
+  },
+  "wheel_motor": {
+   "stall": 0.0224,
+   "rpm_per_V": 1080,
+   "volt": 14.8,
+   "mass": 0.022,
+   "max_rpm": 15000
+  },
+  "gimbal": {
+   "n_per_axis": 2,
+   "ratio": 298,
+   "stall_each": 0.32361945,
+   "noload": 11.519173063162574,
+   "mass_each": 0.0095,
+   "cmd_max": 9.8,
+   "armature": 0.0015787377777777777,
+   "kv": 0.25
+  },
+  "masses": {
+   "inner_frame": 0.03,
+   "battery": 0.045,
+   "electronics": 0.02,
+   "outer_frame": 0.05,
+   "shell": 0.055
+  }
+ },
+ "wheel_rad_s": 1466.0765716752367,
+ "control_hz": 25,
+ "physics_dt": 0.002,
+ "substeps": 20,
+ "reach_m": 0.3,
+ "heart_mass": 0.6257830000000001,
+ "objects": {
+  "broom": {
+   "heart_pos": [
+    0.0086,
+    0.0007,
+    -0.0054
+   ],
+   "free_sphere_mm": 182.9,
+   "fits_85mm": true,
+   "depth_below_convex_hull_mm": 110.3,
+   "fully_inside_hull": true
+  },
+  "pestle": {
+   "heart_pos": [
+    0.1458,
+    0.0,
+    -0.0011
+   ],
+   "free_sphere_mm": 91.1,
+   "fits_85mm": true,
+   "depth_below_convex_hull_mm": 46.9,
+   "fully_inside_hull": true
+  },
+  "sieve": {
+   "heart_pos": [
+    -0.039,
+    0.0,
+    0.0671
+   ],
+   "free_sphere_mm": 141.3,
+   "fits_85mm": true,
+   "depth_below_convex_hull_mm": 43.1,
+   "fully_inside_hull": true
+  },
+  "basket": {
+   "heart_pos": [
+    0.0013,
+    0.104,
+    0.0568
+   ],
+   "free_sphere_mm": 103.4,
+   "fits_85mm": true,
+   "depth_below_convex_hull_mm": 43.2,
+   "fully_inside_hull": true
+  },
+  "cauldron": {
+   "heart_pos": [
+    -0.0,
+    -0.0001,
+    0.003
+   ],
+   "free_sphere_mm": 122.9,
+   "fits_85mm": true,
+   "depth_below_convex_hull_mm": 70.5,
+   "fully_inside_hull": true
+  },
+  "jar": {
+   "heart_pos": [
+    0.0001,
+    -0.0009,
+    0.0184
+   ],
+   "free_sphere_mm": 202.2,
+   "fits_85mm": true,
+   "depth_below_convex_hull_mm": 101.6,
+   "fully_inside_hull": true
+  }
+ }
+}

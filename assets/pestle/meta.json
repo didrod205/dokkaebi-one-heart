@@ -1,0 +1,70 @@
+{
+ "name": "pestle",
+ "name_ko": "나무 절굿공이",
+ "name_en": "pestle",
+ "units": "m, kg",
+ "frame": "Z up, origin = centre of mass of the empty object (heart not included)",
+ "visual_frame": "visual.glb is glTF Y up: (x,y,z)_mujoco = (x,-z,y)_glb, same origin",
+ "raw_scale": 0.368612725589518,
+ "raw_com_offset": [
+  0.000981604811338143,
+  -0.0005530614605632375,
+  0.0005466862258256917
+ ],
+ "extents": [
+  0.7,
+  0.1183,
+  0.1392
+ ],
+ "bounds": [
+  [
+   -0.3497,
+   -0.059,
+   -0.07
+  ],
+  [
+   0.3503,
+   0.0593,
+   0.0692
+  ]
+ ],
+ "mass": 3.089,
+ "inertia": [
+  [
+   0.0046959,
+   -6.14e-05,
+   -1.25e-05
+  ],
+  [
+   -6.14e-05,
+   0.2020431,
+   4e-07
+  ],
+  [
+   -1.25e-05,
+   4e-07,
+   0.201572
+  ]
+ ],
+ "material": "oak",
+ "density": 700,
+ "mass_model": "solid",
+ "wall_thickness": null,
+ "mesh_volume": 0.004412862815207929,
+ "mesh_area": 0.20331539179597485,
+ "heart_slot": {
+  "center": [
+   0.2921,
+   0.0001,
+   -0.0014
+  ],
+  "max_sphere_diameter": 0.1163,
+  "note": "largest free sphere found by sampling; pocket mass NOT removed for solid objects"
+ },
+ "collision": {
+  "parts": 3,
+  "surface_error_mean_mm": 1.57,
+  "surface_error_p95_mm": 4.96,
+  "method": "CoACD on 8k-face mesh"
+ }
+}

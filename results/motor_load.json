@@ -1,0 +1,92 @@
+{
+ "broom": {
+  "rms_Nm": [
+   0.349,
+   0.437
+  ],
+  "frac_of_stall_rms": 0.6116558898657368,
+  "time_above_half_stall": 0.5385444444444445,
+  "peak_gimbal_rad_s": 9.764901951849245,
+  "mech_W": 1.4510796312345953,
+  "est_elec_W": 18.985750034816455,
+  "wheel_speed_min": 0.9855908999611349,
+  "wheel_speed_max": 0.9967468064629553,
+  "wheel_motor_rms_mNm": 2.5984530526360357,
+  "est_minutes_on_4p44Wh": 12.004371179419207
+ },
+ "pestle": {
+  "rms_Nm": [
+   0.269,
+   0.257
+  ],
+  "frac_of_stall_rms": 0.4060571493887652,
+  "time_above_half_stall": 0.22624444444444444,
+  "peak_gimbal_rad_s": 10.519618557705561,
+  "mech_W": 0.6608155659029133,
+  "est_elec_W": 9.297407000046022,
+  "wheel_speed_min": 0.9894802707445508,
+  "wheel_speed_max": 0.9965124509973929,
+  "wheel_motor_rms_mNm": 2.003155649393259,
+  "est_minutes_on_4p44Wh": 23.807636595742817
+ },
+ "sieve": {
+  "rms_Nm": [
+   0.391,
+   0.319
+  ],
+  "frac_of_stall_rms": 0.5510021605634337,
+  "time_above_half_stall": 0.36036666666666667,
+  "peak_gimbal_rad_s": 10.135072472429355,
+  "mech_W": 1.057290481422806,
+  "est_elec_W": 16.089456252223275,
+  "wheel_speed_min": 0.9899538909859412,
+  "wheel_speed_max": 0.9963311263212643,
+  "wheel_motor_rms_mNm": 1.7754559089519626,
+  "est_minutes_on_4p44Wh": 14.721965341024967
+ },
+ "basket": {
+  "rms_Nm": [
+   0.269,
+   0.261
+  ],
+  "frac_of_stall_rms": 0.40987648671719745,
+  "time_above_half_stall": 0.2348222222222222,
+  "peak_gimbal_rad_s": 9.162414534101377,
+  "mech_W": 0.6017246564509459,
+  "est_elec_W": 8.788582097241555,
+  "wheel_speed_min": 0.9844840430513039,
+  "wheel_speed_max": 0.9975621487945431,
+  "wheel_motor_rms_mNm": 2.1381603630917674,
+  "est_minutes_on_4p44Wh": 25.44897178767724
+ },
+ "cauldron": {
+  "rms_Nm": [
+   0.314,
+   0.384
+  ],
+  "frac_of_stall_rms": 0.5420528371543749,
+  "time_above_half_stall": 0.3713444444444444,
+  "peak_gimbal_rad_s": 9.484291240044666,
+  "mech_W": 1.2851899551113433,
+  "est_elec_W": 15.989578436017766,
+  "wheel_speed_min": 0.9877296834914993,
+  "wheel_speed_max": 0.9967411793269276,
+  "wheel_motor_rms_mNm": 1.9496374570445805,
+  "est_minutes_on_4p44Wh": 14.656591018139979
+ },
+ "jar": {
+  "rms_Nm": [
+   0.376,
+   0.367
+  ],
+  "frac_of_stall_rms": 0.5739481077612594,
+  "time_above_half_stall": 0.4240777777777778,
+  "peak_gimbal_rad_s": 9.809013955100228,
+  "mech_W": 1.1997422269946214,
+  "est_elec_W": 17.023903182752292,
+  "wheel_speed_min": 0.9887177465035026,
+  "wheel_speed_max": 0.9956344609297108,
+  "wheel_motor_rms_mNm": 1.5627677498593302,
+  "est_minutes_on_4p44Wh": 14.175373175040708
+ }
+}

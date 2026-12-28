@@ -1,0 +1,56 @@
+{
+ "broom": {
+  "err_1s_m": 0.00016215286157049603,
+  "err_5s_m": 0.1873274730942164,
+  "err_20s_m": 1.166961682700061,
+  "first_over_1cm_s": 1.52,
+  "lamps_wasm": 3,
+  "lamps_python": 3,
+  "realtime_factor": 180.8
+ },
+ "pestle": {
+  "err_1s_m": 0.000048184015057384584,
+  "err_5s_m": 0.10448741633502033,
+  "err_20s_m": 0.10657703433815448,
+  "first_over_1cm_s": 1.76,
+  "lamps_wasm": 2,
+  "lamps_python": 2,
+  "realtime_factor": 253.2
+ },
+ "sieve": {
+  "err_1s_m": 0.0028897139137292705,
+  "err_5s_m": 0.48098254529134354,
+  "err_20s_m": 1.889745627344253,
+  "first_over_1cm_s": 1.16,
+  "lamps_wasm": 3,
+  "lamps_python": 4,
+  "realtime_factor": 238.8
+ },
+ "basket": {
+  "err_1s_m": 7.204110457220253e-7,
+  "err_5s_m": 0.05762203081038787,
+  "err_20s_m": 0.14293581350447734,
+  "first_over_1cm_s": 2.2,
+  "lamps_wasm": 2,
+  "lamps_python": 2,
+  "realtime_factor": 254.1
+ },
+ "cauldron": {
+  "err_1s_m": 0.0000016654029546602744,
+  "err_5s_m": 0.03248610905375307,
+  "err_20s_m": 0.13980904300690022,
+  "first_over_1cm_s": 4.28,
+  "lamps_wasm": 2,
+  "lamps_python": 2,
+  "realtime_factor": 266
+ },
+ "jar": {
+  "err_1s_m": 0.000026389668517657225,
+  "err_5s_m": 0.11650763311683246,
+  "err_20s_m": 0.09511110272333753,
+  "first_over_1cm_s": 2.92,
+  "lamps_wasm": 2,
+  "lamps_python": 2,
+  "realtime_factor": 249.1
+ }
+}
